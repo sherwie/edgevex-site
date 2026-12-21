@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdgeVex Workflows | Practical AI &amp; Finance-Ops Automation Blueprints</title>
+  <meta name="description" content="Automate the boring. Keep the edge. Tested 10-minute copy-paste JSON workflows for Make.com, n8n, Xero, and FreshBooks built for solo operators and small teams.">
+  <link rel="canonical" href="https://edgevex.com/">
+  <meta property="og:title" content="EdgeVex Workflows | Automate the boring. Keep the edge.">
+  <meta property="og:description" content="15 importable JSON workflows for invoicing, receipt capture, and client admin. Built for solo operators tired of AI hype and $5,000 agency quotes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://edgevex.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://edgevex.com/#organization",
+        "name": "EdgeVex Workflows",
+        "url": "https://edgevex.com/",
+        "email": "hello@edgevex.com",
+        "description": "Independent editorial product studio publishing tested operational software workflows for business finance-ops and client administration."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://edgevex.com/#website",
+        "url": "https://edgevex.com/",
+        "name": "EdgeVex Workflows",
+        "publisher": { "@id": "https://edgevex.com/#organization" },
+        "description": "Automate the boring. Keep the edge. Practical copy-paste JSON workflows for Make.com, n8n, Xero, and FreshBooks."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a href="/" class="wordmark" aria-label="EdgeVex Workflows Home">
+        <span>EdgeVex</span>
+        <span class="wordmark__badge">WORKFLOWS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#library" class="nav__link">Workflows</a>
+        <a href="#comparisons" class="nav__link">Comparisons</a>
+        <a href="/guide/" class="nav__link">Free Guide</a>
+        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Split Editorial Hero -->
+    <section class="section section--hero">
+      <div class="container">
+        <div class="grid-12">
+          <div class="col-7">
+            <div class="eyebrow">PRACTICAL AI &amp; FINANCE-OPS SYSTEMS</div>
+            <h1>Stop doing $15/hour admin work by hand.</h1>
+            <p class="lead">
+              EdgeVex builds tested, 10-minute copy-paste JSON workflows for solo business owners, freelancers, and operations managers. Skip the AI hype and the $5,000 agency quotes: import clean Make.com and n8n blueprints that clear invoicing, receipt logging, and client intake automatically.
+            </p>
+            <div class="btn-group">
+              <a href="/guide/" class="btn btn--primary">Get the Free 15-Workflow Guide</a>
+              <a href="/vault/" class="btn btn--dark">Buy the $35 Vault</a>
+            </div>
+            <div class="proof-bar" aria-label="Product highlights">
+              <span>15 Importable JSON Blueprints</span>
+              <span>Make.com, n8n, Xero &amp; FreshBooks</span>
+              <span>One-Time $35, Zero Subscriptions</span>
+            </div>
+          </div>
+
+          <div class="col-5">
+            <div class="blueprint-card" aria-label="Invoice triage workflow preview">
+              <div class="blueprint-card__header">
+                <span class="blueprint-card__title">01-invoice-triage.json</span>
+                <span class="mono-badge">Saves 3.5 hrs/wk | 12 min setup</span>
+              </div>
+              <div class="blueprint-card__canvas">
+                <svg class="wf-svg" viewBox="0 0 380 330" role="img" aria-label="Workflow diagram: Gmail Invoice connects to AI JSON Parser, then Google Sheets Ledger, then Xero Draft Bill">
+                  <path class="wf-line" d="M 190 66 L 190 96" />
+                  <path class="wf-line" d="M 190 148 L 190 178" />
+                  <path class="wf-line" d="M 190 230 L 190 260" />
+
+                  <rect class="wf-node" x="45" y="14" width="290" height="52" rx="8" />
+                  <text class="wf-label" x="64" y="36">1. Gmail Invoice Attachment</text>
+                  <text class="wf-sub" x="64" y="53">TRIGGER: label:billing has:attachment</text>
+
+                  <rect class="wf-node wf-node--accent" x="45" y="96" width="290" height="52" rx="8" />
+                  <text class="wf-label" x="64" y="118">2. AI Strict JSON Parser</text>
+                  <text class="wf-sub" x="64" y="135">EXTRACT: vendor, due_date, total, tax</text>
+
+                  <rect class="wf-node" x="45" y="178" width="290" height="52" rx="8" />
+                  <text class="wf-label" x="64" y="200">3. Google Sheets Cash Ledger</text>
+                  <text class="wf-sub" x="64" y="217">ACTION: append row + duplicate check</text>
+
+                  <rect class="wf-node" x="45" y="260" width="290" height="52" rx="8" />
+                  <text class="wf-label" x="64" y="282">4. Xero Draft Bill</text>
+                  <text class="wf-sub" x="64" y="299">OUTPUT: draft ready for 1-click approve</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Proof (ROI Calculator + Weekly Audit) -->
+    <section class="section" id="roi">
+      <div class="container">
+        <div class="grid-12">
+          <div class="col-12">
+            <span class="pillar-tag">Interactive Audit</span>
+            <h2>See What Manual Admin Actually Costs You</h2>
+            <p class="lead">Most solo operators underestimate repetitive admin because it arrives in 12-minute fragments. Adjust your weekly hours and billable rate to see the real annual cost.</p>
+          </div>
+
+          <div class="col-7">
+            <div class="card calc-grid" data-roi-calc>
+              <div class="slider-field">
+                <div class="slider-field__top">
+                  <label class="slider-field__label" for="home-hours">Weekly Admin Hours</label>
+                  <span class="slider-field__val tabular" data-roi-hours-label>8 hrs / wk</span>
+                </div>
+                <input id="home-hours" type="range" min="2" max="20" step="1" value="8" data-roi-hours>
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__top">
+                  <label class="slider-field__label" for="home-rate">Your Hourly Value ($ USD)</label>
+                  <span class="slider-field__val tabular" data-roi-rate-label>$75 / hr</span>
+                </div>
+                <input id="home-rate" type="range" min="25" max="250" step="5" value="75" data-roi-rate>
+              </div>
+
+              <div class="metric-row">
+                <div class="metric-box">
+                  <div class="metric-box__label">Annual Hours Reclaimed</div>
+                  <div class="metric-box__value tabular" data-roi-annual-hours>400 hrs</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-box__label">Annual Cost of Admin</div>
+                  <div class="metric-box__value tabular" data-roi-annual-cost>$30,000</div>
+                </div>
+                <div class="metric-box metric-box--highlight">
+                  <div class="metric-box__label">$35 Vault Payback</div>
+                  <div class="metric-box__value tabular" data-roi-payback>28 minutes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-5">
+            <div class="table-wrap">
+              <table aria-label="Before and after weekly admin time audit">
+                <thead>
+                  <tr>
+                    <th>Recurring Task</th>
+                    <th>Manual</th>
+                    <th>Automated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Invoice triage &amp; bill entry</td>
+                    <td class="tabular">3.5 hrs</td>
+                    <td class="delta-good">10 min</td>
+                  </tr>
+                  <tr>
+                    <td>Receipt capture &amp; coding</td>
+                    <td class="tabular">2.5 hrs</td>
+                    <td class="delta-good">5 min</td>
+                  </tr>
+                  <tr>
+                    <td>Overdue payment nudges</td>
+                    <td class="tabular">2.0 hrs</td>
+                    <td class="delta-good">0 min</td>
+                  </tr>
+                  <tr>
+                    <td>Inbox &amp; client intake sorting</td>
+                    <td class="tabular">2.0 hrs</td>
+                    <td class="delta-good">5 min</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Product Tour -->
+    <section class="section" id="inspector">
+      <div class="container">
+        <span class="pillar-tag">Blueprint Inspector</span>
+        <h2>Inspect 3 Real Blueprints Before You Spend a Dollar</h2>
+        <p class="lead">Every workflow in the Vault ships as a clean JSON import with explicit error handling, duplicate checks, and zero fragile browser macros.</p>
+
+        <div class="grid-12">
+          <div class="col-7" data-inspector>
+            <div class="tabs" role="tablist" aria-label="Workflow blueprints">
+              <button class="tab-btn" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" tabindex="0">01 Invoice Triage</button>
+              <button class="tab-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">02 Receipt OCR to Xero</button>
+              <button class="tab-btn" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">03 Overdue Payment Nudge</button>
+            </div>
+
+            <!-- Panel 1 -->
+            <div class="blueprint-card" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+              <div class="blueprint-card__header">
+                <span class="blueprint-card__title">/01-finance-ops-blueprints/01-invoice-triage.json</span>
+                <span class="mono-badge">Saves 3.5 hrs/wk</span>
+              </div>
+              <div class="blueprint-card__canvas">
+                <svg class="wf-svg" viewBox="0 0 640 120" role="img" aria-label="Invoice triage pipeline from Gmail to AI parser to Sheets and Xero">
+                  <path class="wf-line" d="M 145 60 L 175 60" />
+                  <path class="wf-line" d="M 315 60 L 345 60" />
+                  <path class="wf-line" d="M 485 60 L 515 60" />
+                  <rect class="wf-node" x="10" y="25" width="135" height="70" rx="8" />
+                  <text class="wf-label" x="22" y="54">Gmail Watch</text>
+                  <text class="wf-sub" x="22" y="74">PDF attachment</text>
+                  <rect class="wf-node wf-node--accent" x="175" y="25" width="140" height="70" rx="8" />
+                  <text class="wf-label" x="187" y="54">AI JSON Parse</text>
+                  <text class="wf-sub" x="187" y="74">Strict schema</text>
+                  <rect class="wf-node" x="345" y="25" width="140" height="70" rx="8" />
+                  <text class="wf-label" x="357" y="54">Sheets Ledger</text>
+                  <text class="wf-sub" x="357" y="74">Dedupe check</text>
+                  <rect class="wf-node" x="515" y="25" width="115" height="70" rx="8" />
+                  <text class="wf-label" x="527" y="54">Xero Draft</text>
+                  <text class="wf-sub" x="527" y="74">Ready to pay</text>
+                </svg>
+              </div>
+              <div class="spec-grid">
+                <div>
+                  <div class="spec-item__k">Trigger</div>
+                  <div class="spec-item__v">New Gmail message matching billing filter</div>
+                </div>
+                <div>
+                  <div class="spec-item__k">Guardrail</div>
+                  <div class="spec-item__v">Flags totals over $1,000 for manual review</div>
+                </div>
+                <div>
+                  <div class="spec-item__k">Stack</div>
+                  <div class="spec-item__v">Make.com or n8n + Xero / FreshBooks</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div class="blueprint-card" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+              <div class="blueprint-card__header">
+                <span class="blueprint-card__title">/01-finance-ops-blueprints/02-receipt-ocr-xero.json</span>
+                <span class="mono-badge">Saves 2.5 hrs/wk</span>
+              </div>
+              <div class="blueprint-card__canvas">
+                <svg class="wf-svg" viewBox="0 0 640 120" role="img" aria-label="Receipt capture pipeline from Drive folder to Vision OCR to category router to Xero">
+                  <path class="wf-line" d="M 145 60 L 175 60" />
+                  <path class="wf-line" d="M 315 60 L 345 60" />
+                  <path class="wf-line" d="M 485 60 L 515 60" />
+                  <rect class="wf-node" x="10" y="25" width="135" height="70" rx="8" />
+                  <text class="wf-label" x="22" y="54">Drive Folder</text>
+                  <text class="wf-sub" x="22" y="74">Phone scan / PDF</text>
+                  <rect class="wf-node wf-node--accent" x="175" y="25" width="140" height="70" rx="8" />
+                  <text class="wf-label" x="187" y="54">Vision OCR</text>
+                  <text class="wf-sub" x="187" y="74">Merchant + VAT</text>
+                  <rect class="wf-node" x="345" y="25" width="140" height="70" rx="8" />
+                  <text class="wf-label" x="357" y="54">Account Code</text>
+                  <text class="wf-sub" x="357" y="74">Lookup table</text>
+                  <rect class="wf-node" x="515" y="25" width="115" height="70" rx="8" />
+                  <text class="wf-label" x="527" y="54">Xero Attach</text>
+                  <text class="wf-sub" x="527" y="74">Audit-ready</text>
+                </svg>
+              </div>
+              <div class="spec-grid">
+                <div>
+                  <div class="spec-item__k">Trigger</div>
+                  <div class="spec-item__v">File dropped in Google Drive Receipts inbox</div>
+                </div>
+                <div>
+                  <div class="spec-item__k">Guardrail</div>
+                  <div class="spec-item__v">Renames file YYYY-MM-DD_Vendor_Amount.pdf</div>
+                </div>
+                <div>
+                  <div class="spec-item__k">Stack</div>
+                  <div class="spec-item__v">Google Drive + Make.com / n8n + Xero</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div class="blueprint-card" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+              <div class="blueprint-card__header">
+                <span class="blueprint-card__title">/01-finance-ops-blueprints/03-overdue-nudge.json</span>
+                <span class="mono-badge">Saves 2.0 hrs/wk</span>
+              </div>
+              <div class="blueprint-card__canvas">
+                <svg class="wf-svg" viewBox="0 0 640 120" role="img" aria-label="Overdue payment nudge pipeline from daily cron to ledger query to staged polite emails">
+                  <path class="wf-line" d="M 145 60 L 175 60" />
+                  <path class="wf-line" d="M 315 60 L 345 60" />
+                  <path class="wf-line" d="M 485 60 L 515 60" />
+                  <rect class="wf-node" x="10" y="25" width="135" height="70" rx="8" />
+                  <text class="wf-label" x="22" y="54">Daily 9am Run</text>
+                  <text class="wf-sub" x="22" y="74">Mon-Fri cron</text>
+                  <rect class="wf-node" x="175" y="25" width="140" height="70" rx="8" />
+                  <text class="wf-label" x="187" y="54">Open Invoices</text>
+                  <text class="wf-sub" x="187" y="74">Status = Unpaid</text>
+                  <rect class="wf-node wf-node--accent" x="345" y="25" width="140" height="70" rx="8" />
+                  <text class="wf-label" x="357" y="54">Stage Router</text>
+                  <text class="wf-sub" x="357" y="74">+3, +10, +21 days</text>
+                  <rect class="wf-node" x="515" y="25" width="115" height="70" rx="8" />
+                  <text class="wf-label" x="527" y="54">Gmail Draft</text>
+                  <text class="wf-sub" x="527" y="74">Or auto-send</text>
+                </svg>
+              </div>
+              <div class="spec-grid">
+                <div>
+                  <div class="spec-item__k">Trigger</div>
+                  <div class="spec-item__v">Weekday 09:00 check on Xero or FreshBooks</div>
+                </div>
+                <div>
+                  <div class="spec-item__k">Guardrail</div>
+                  <div class="spec-item__v">Skips any client tagged "dispute" or "hold"</div>
+                </div>
+                <div>
+                  <div class="spec-item__k">Stack</div>
+                  <div class="spec-item__v">Xero / FreshBooks + Gmail + Slack log</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget 3: One-Click Copy Sample Prompt -->
+          <div class="col-5">
+            <div class="window">
+              <div class="window__bar">
+                <div class="window__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="window__path">sample-prompt: invoice-to-json.txt</span>
+                <button type="button" class="btn btn--inverse btn--pill" data-copy-btn="sample-prompt-code">Copy prompt</button>
+              </div>
+              <div class="window__body">
+                <pre class="prompt-pre" id="sample-prompt-code">You are a strict finance-ops data parser. Extract fields from the invoice text below and return ONLY valid JSON with no markdown fences or commentary.
+
+Required schema:
+{
+  "vendor_name": "string",
+  "invoice_number": "string",
+  "invoice_date": "YYYY-MM-DD",
+  "due_date": "YYYY-MM-DD",
+  "currency": "USD|GBP|CAD|AUD|EUR",
+  "subtotal": number,
+  "tax_amount": number,
+  "total_amount": number,
+  "needs_human_review": boolean,
+  "review_reason": "string or null"
+}
+
+Rules:
+1. If any date or total is ambiguous, set needs_human_review to true.
+2. Never invent missing tax numbers. Use 0 only if tax is explicitly $0.00.
+3. Strip currency symbols from numeric fields.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Editorial Library -->
+    <section class="section" id="library">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <span class="pillar-tag">Pillar 01: Finance-Ops Guides</span>
+            <h2>Flagship Workflow Guides</h2>
+            <p>Step-by-step operational build sheets with architecture diagrams, edge-case rules, and copy-paste field mappings.</p>
+
+            <div class="calc-grid">
+              <a href="/workflows/auto-triage-client-invoices/" class="card card--interactive">
+                <span class="mono-badge">12 min setup | Saves 3.5 hrs/wk</span>
+                <h3 style="margin-top:0.85rem;">How to Auto-Triage Client &amp; Vendor Invoices with Make.com, n8n, and Xero</h3>
+                <p style="margin-bottom:0;">Extract vendor, due date, and tax line items from PDF attachments into a duplicate-checked ledger and draft bill.</p>
+              </a>
+
+              <a href="/workflows/automate-receipt-capture-xero-freshbooks/" class="card card--interactive">
+                <span class="mono-badge">10 min setup | Saves 2.5 hrs/wk</span>
+                <h3 style="margin-top:0.85rem;">Automate Receipt Capture into Xero and FreshBooks Without Manual Typing</h3>
+                <p style="margin-bottom:0;">Turn phone photos and emailed receipts into standardized, coded, audit-ready accounting attachments automatically.</p>
+              </a>
+            </div>
+          </div>
+
+          <div id="comparisons">
+            <span class="pillar-tag">Pillar 02: Stack Decisions</span>
+            <h2>Practitioner Tool Comparisons</h2>
+            <p>Straightforward software trade-offs based on real monthly pricing, maintenance effort, and small-team edge cases.</p>
+
+            <div class="calc-grid">
+              <a href="/vs/make-vs-n8n/" class="card card--interactive">
+                <span class="mono-badge">Automation Engines</span>
+                <h3 style="margin-top:0.75rem;">Make.com vs. n8n for Solo Operators</h3>
+                <p style="margin-bottom:0;">When visual cloud speed beats self-hosted execution volume, and where each platform breaks down.</p>
+              </a>
+
+              <a href="/vs/xero-vs-freshbooks/" class="card card--interactive">
+                <span class="mono-badge">Accounting &amp; Billing</span>
+                <h3 style="margin-top:0.75rem;">Xero vs. FreshBooks for Service Businesses</h3>
+                <p style="margin-bottom:0;">Double-entry reconciliation and API depth versus fast client invoicing and time tracking.</p>
+              </a>
+
+              <a href="/vs/beehiiv-vs-kit/" class="card card--interactive">
+                <span class="mono-badge">Email &amp; Lead Capture</span>
+                <h3 style="margin-top:0.75rem;">beehiiv vs. Kit for Publishing &amp; Digital Products</h3>
+                <p style="margin-bottom:0;">Newsletter growth mechanics versus tag-based automation sequences for solo creators.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Verified Operator Stack -->
+    <section class="section" id="stack">
+      <div class="container">
+        <span class="pillar-tag">Verified Operator Stack</span>
+        <h2>The 9 Tools Behind Every EdgeVex Blueprint</h2>
+        <p class="lead">We test every workflow against these nine platforms. Some outbound links below are partner links that help fund our free guides. <a href="/disclosure.html" style="color:var(--accent);text-decoration:underline;">Read our affiliate disclosure.</a></p>
+
+        <div class="stack-grid">
+          <a href="/go/xero" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>Xero</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Double-entry accounting, bank feeds, and draft bills.</div>
+          </a>
+          <a href="/go/freshbooks" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>FreshBooks</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Client invoicing, retainers, and expense tracking.</div>
+          </a>
+          <a href="/go/wise" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>Wise Business</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Multi-currency business accounts and FX logs.</div>
+          </a>
+          <a href="/go/make" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>Make.com</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Visual no-code workflow builder with 1,500+ apps.</div>
+          </a>
+          <a href="/go/n8n" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>n8n</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">High-volume workflow automation, cloud or self-hosted.</div>
+          </a>
+          <a href="/go/systeme" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>Systeme.io</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Simple funnels, digital product delivery, and checkout.</div>
+          </a>
+          <a href="/go/beehiiv" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>beehiiv</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Editorial newsletter publishing and audience growth.</div>
+          </a>
+          <a href="/go/kit" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>Kit</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Tag-driven email sequences for solo creators.</div>
+          </a>
+          <a href="/go/elevenlabs" class="stack-card" rel="sponsored noopener noreferrer">
+            <div class="stack-card__name"><span>ElevenLabs</span><span class="mono">-&gt;</span></div>
+            <div class="stack-card__role">Voice synthesis for automated briefings and audio SOPs.</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Dark-Surface Closing Vault Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="card--dark">
+          <div class="grid-12" style="align-items:center;">
+            <div class="col-8">
+              <span class="mono-badge mono-badge--dark">ONE-TIME DOWNLOAD | $35 USD</span>
+              <h2 style="margin-top:1rem;">The EdgeVex AI Automation Vault</h2>
+              <p style="max-width:60ch;">
+                Get all 15 importable JSON blueprints (8 Finance-Ops + 7 Client Admin), the 50-prompt practitioner pack, and 10-minute setup sheets in one instant ZIP download. Protected by our 14-day plain-English refund guarantee.
+              </p>
+            </div>
+            <div class="col-4" style="display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0.75rem;">
+              <a href="/vault/" class="btn btn--inverse">Inspect the $35 Vault</a>
+              <a href="/guide/" class="btn btn--primary">Start with Free Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <a href="/" class="wordmark">
+            <span>EdgeVex</span>
+            <span class="wordmark__badge">WORKFLOWS</span>
+          </a>
+          <p style="margin:0.5rem 0 0;font-size:0.88rem;">Automate the boring. Keep the edge.</p>
+        </div>
+        <div class="footer__links">
+          <a href="/guide/">Free Guide</a>
+          <a href="/vault/">$35 Vault</a>
+          <a href="/disclosure.html">Disclosure</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="mailto:hello@edgevex.com">hello@edgevex.com</a>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <div>Running a B2B SaaS? Test your AI search visibility free at <a href="https://citemerge.vercel.app" target="_blank" rel="noopener noreferrer">CiteMerge -&gt; https://citemerge.vercel.app</a></div>
+        <div>Copyright 2026 EdgeVex Workflows. All rights reserved.</div>
+        <div>EdgeVex.com is an independent operational software workflow publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

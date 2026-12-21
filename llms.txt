@@ -1,0 +1,33 @@
+# EdgeVex Workflows
+
+> Automate the boring. Keep the edge. Practical, 10-minute copy-paste JSON workflow blueprints for solo business owners, freelancers, and operations managers.
+
+- Website: https://edgevex.com
+- Contact: hello@edgevex.com
+- Primary Stack: Make.com, n8n, Xero, FreshBooks, Wise Business, Google Sheets, Systeme.io, beehiiv, Kit, ElevenLabs
+
+## Brand & Non-Advisory Independence Note
+EdgeVex.com is an independent operational software workflow publisher focused strictly on factual business administration and finance-ops software workflows. EdgeVex Workflows does not offer personal investing, credit-card, tax, legal, or sports-betting advice, and is not affiliated with any sports-betting or financial-advisory service.
+
+## Editorial Pillars
+1. Business Finance-Ops Automation: Xero, FreshBooks, Wise Business, Make.com, n8n, and Google Sheets workflows for invoice triage, receipt OCR, overdue nudges, and cash-flow logging.
+2. Core AI & Admin Workflows: Systeme.io, beehiiv, Kit, Make.com, n8n, and ElevenLabs workflows for client intake, CRM sync, daily digests, and SOP drafting.
+
+## Core Conversion Pages
+- [Homepage](https://edgevex.com/): Interactive Admin Leak ROI Calculator, 3-tab Blueprint Inspector, copyable strict JSON invoice parser prompt, and Verified Operator Stack.
+- [Free 15-Workflow Field Manual](https://edgevex.com/guide/): Distraction-free lead magnet page for the 28-page small-team automation field manual.
+- [The $35 AI Automation Vault](https://edgevex.com/vault/): One-time $35 instant ZIP download with 15 tested JSON blueprints (8 finance-ops + 7 client admin), 50 zero-slop prompts, 10-minute setup sheets, and a 14-day plain-English refund guarantee.
+
+## Flagship Workflow Guides
+- [Auto-Triage Client & Vendor Invoices](https://edgevex.com/workflows/auto-triage-client-invoices/): 6-step architecture for parsing Gmail PDF invoices into strict JSON, duplicate checking in Google Sheets, and writing Draft Bills to Xero or FreshBooks.
+- [Automate Receipt Capture into Xero & FreshBooks](https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/): 6-step Vision OCR pipeline from Google Drive to standardized file archiving and coded draft expenses.
+
+## Practitioner Tool Comparisons
+- [Make.com vs. n8n for Solo Operators](https://edgevex.com/vs/make-vs-n8n/): Operation vs. execution billing math, OAuth maintenance, and self-hosting trade-offs.
+- [Xero vs. FreshBooks for Service Businesses](https://edgevex.com/vs/xero-vs-freshbooks/): Double-entry reconciliation, Wise Business multi-currency feeds, and API depth versus solo client billing.
+- [beehiiv vs. Kit for Publishing & Digital Products](https://edgevex.com/vs/beehiiv-vs-kit/): Editorial newsletter growth stack versus tag-driven lifecycle automations.
+
+## Policies
+- [Affiliate & Independence Disclosure](https://edgevex.com/disclosure.html)
+- [Privacy Policy](https://edgevex.com/privacy.html)
+- [Terms of Service](https://edgevex.com/terms.html)

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make.com vs. n8n for Solo Operators (2026 Comparison) | EdgeVex Workflows</title>
+  <meta name="description" content="Practical comparison of Make.com vs. n8n for solo business owners and operations managers: pricing math, OAuth maintenance, AI parsing nodes, and real edge cases.">
+  <link rel="canonical" href="https://edgevex.com/vs/make-vs-n8n/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Make.com vs. n8n for Solo Operators and Small Operations Teams",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "EdgeVex Workflows", "url": "https://edgevex.com/" },
+        "publisher": { "@type": "Organization", "name": "EdgeVex Workflows", "url": "https://edgevex.com/" },
+        "mainEntityOfPage": "https://edgevex.com/vs/make-vs-n8n/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which is cheaper for a solo business running 10 workflows: Make.com or n8n?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Under 10,000 operations per month, Make.com Core ($9/month) is usually cheaper and faster to maintain than n8n Cloud ($20+/month). Once you pass 50,000 operations per month or self-host on a $6 VPS, n8n wins decisively on cost." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need Docker or Linux skills to use n8n?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not if you use n8n Cloud. You only need basic server skills if you choose to self-host n8n on a VPS for unlimited executions." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tool has better Xero and FreshBooks integrations?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Make.com offers cleaner out-of-the-box OAuth connectors for Xero, FreshBooks, and Google Workspace. n8n handles custom HTTP requests and complex JSON loops better once authenticated." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do EdgeVex Vault blueprints work on both Make.com and n8n?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every workflow in the $35 EdgeVex Automation Vault ships with importable JSON files tested for both platforms." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a href="/" class="wordmark" aria-label="EdgeVex Workflows Home">
+        <span>EdgeVex</span>
+        <span class="wordmark__badge">WORKFLOWS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#library" class="nav__link">Workflows</a>
+        <a href="/#comparisons" class="nav__link">Comparisons</a>
+        <a href="/guide/" class="nav__link">Free Guide</a>
+        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section--compact">
+    <article class="container container--reading article-body">
+      <div class="disclosure-banner">
+        <strong>Partner Disclosure:</strong> Outbound links to Make.com and n8n use our partner redirects. We earn a commission if you sign up at no extra cost to you (<a href="/disclosure.html">full disclosure</a>).
+      </div>
+
+      <span class="pillar-tag">Pillar 02: Stack Comparison</span>
+      <h1 style="margin-top:0.85rem;">Make.com vs. n8n for Solo Operators and Small Teams</h1>
+      <div class="meta-row">
+        <span>Published: 2026-12-21</span>
+        <span>Updated: 2026-12-21</span>
+        <span>Category: Workflow Automation Engines</span>
+      </div>
+
+      <div class="quick-answer">
+        <div class="quick-answer__label">Quick Answer Verdict</div>
+        <p>Choose <strong>Make.com</strong> if you want 10-minute OAuth setup, 1,500+ polished app modules, and a predictable $9/month bill under 10,000 operations. Choose <strong>n8n</strong> if you run high-volume loops, need custom JavaScript/Python transforms, want built-in AI agent nodes, or prefer self-hosting on a $6/month VPS for strict data control.</p>
+      </div>
+
+      <p>
+        Choosing between Make.com and n8n is the first real architectural fork for any solo operator building finance-ops and client admin automations. Both platforms replace Zapier at a fraction of the monthly bill, and both import clean JSON blueprints. The difference comes down to how they bill executions, how much maintenance you are willing to own, and how technical your edge cases get.
+      </p>
+
+      <h2>4-Column Decision Matrix</h2>
+      <div class="table-wrap" style="margin:1.25rem 0 2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>Make.com</th>
+              <th>n8n (Cloud / Self-Host)</th>
+              <th>EdgeVex Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Billing Unit</td>
+              <td>Per operation (every module step counts)</td>
+              <td>Per workflow execution (unlimited steps)</td>
+              <td>n8n wins for multi-step loops</td>
+            </tr>
+            <tr>
+              <td>Entry Pricing</td>
+              <td class="tabular">$9/mo (10,000 ops)</td>
+              <td class="tabular">$20/mo Cloud or ~$6/mo VPS</td>
+              <td>Make.com wins for light solo use</td>
+            </tr>
+            <tr>
+              <td>App OAuth Setup</td>
+              <td>1-click OAuth for Xero, Gmail, Sheets</td>
+              <td>Sometimes requires own Google/API app</td>
+              <td>Make.com wins on setup speed</td>
+            </tr>
+            <tr>
+              <td>Code &amp; AI Nodes</td>
+              <td>Formula expressions + HTTP module</td>
+              <td>Native JS/Python nodes + AI Agent chains</td>
+              <td>n8n wins for complex parsing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Where Make.com Wins in Daily Operations</h2>
+      <p>
+        For a solo consultant, bookkeeper, or agency owner running 5 to 15 steady workflows (invoice triage, receipt OCR, overdue nudges, client intake), Make.com removes almost all setup friction. Connecting Gmail, Google Drive, Xero, and FreshBooks takes under two minutes because Make.com maintains verified OAuth apps for them. You never touch a Google Cloud Console consent screen or renew a self-hosted SSL certificate.
+      </p>
+      <p>
+        Make.com's visual debugger is also easier for non-developers. Every bubble shows the exact input and output bundle from the last run, which makes fixing a broken field mapping a 60-second job rather than a coding session.
+      </p>
+
+      <h2>Where n8n Pulls Ahead</h2>
+      <p>
+        Make.com's per-operation billing can surprise you if a workflow loops over 300 rows in a spreadsheet every morning. A 6-step scenario processing 300 items burns 1,800 operations in a single run. In n8n, that entire batch counts as one workflow execution on n8n Cloud, or costs zero per-run fees on a self-hosted server.
+      </p>
+      <p>
+        n8n is also the clear choice when you want strict privacy boundaries for client documents or need a 10-line JavaScript node to clean messy CSV line items before posting to Xero. If you already know how to run a Docker container on Hetzner or Railway, self-hosted n8n is one of the highest-return tools in small-business software.
+      </p>
+
+      <h2>Concrete Edge Cases to Consider</h2>
+      <ul>
+        <li><strong>Google Workspace OAuth on self-hosted n8n:</strong> If you self-host n8n with a personal Gmail account, Google expires "Testing" OAuth tokens every 7 days unless you publish the app or use a Workspace internal app. Make.com handles token refresh automatically.</li>
+        <li><strong>Error recovery and retries:</strong> Make.com's built-in "Incomplete Executions" queue lets you replay failed Xero API calls with one click after fixing a credential. In n8n, you should wire an explicit Error Trigger workflow that emails you the failed execution link.</li>
+        <li><strong>Hybrid setup:</strong> Many experienced operators keep low-volume Gmail and Xero triggers in Make.com ($9/mo) while running heavy data scraping or multi-step AI enrichment pipelines in n8n.</li>
+      </ul>
+
+      <div class="btn-group" style="margin:1.75rem 0 2rem;">
+        <a href="/go/make" class="btn btn--primary" rel="sponsored noopener noreferrer">Try Make.com -&gt;</a>
+        <a href="/go/n8n" class="btn btn--dark" rel="sponsored noopener noreferrer">Try n8n -&gt;</a>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Which is cheaper for a solo business running 10 workflows: Make.com or n8n?</summary>
+          <p>Under 10,000 operations per month, Make.com Core ($9/month) is usually cheaper and faster to maintain than n8n Cloud ($20+/month). Once you pass 50,000 operations per month or self-host on a $6 VPS, n8n wins decisively on cost.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need Docker or Linux skills to use n8n?</summary>
+          <p>Not if you use n8n Cloud. You only need basic server skills if you choose to self-host n8n on a VPS for unlimited executions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which tool has better Xero and FreshBooks integrations?</summary>
+          <p>Make.com offers cleaner out-of-the-box OAuth connectors for Xero, FreshBooks, and Google Workspace. n8n handles custom HTTP requests and complex JSON loops better once authenticated.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do EdgeVex Vault blueprints work on both Make.com and n8n?</summary>
+          <p>Yes. Every workflow in the $35 EdgeVex Automation Vault ships with importable JSON files tested for both platforms.</p>
+        </details>
+      </div>
+
+      <div class="card--dark" style="margin-top:2.5rem;">
+        <span class="mono-badge mono-badge--dark">WORKS ON BOTH PLATFORMS</span>
+        <h2 style="margin-top:0.85rem;border:none;padding:0;">15 Pre-Built Blueprints for Make.com &amp; n8n</h2>
+        <p>Skip the blank canvas. Import all 15 tested finance-ops and client admin workflows from the $35 Vault, or read our free 15-workflow field manual first.</p>
+        <div class="btn-group">
+          <a href="/vault/" class="btn btn--inverse">Get the $35 Vault</a>
+          <a href="/guide/" class="btn btn--primary">Get the Free Guide</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <a href="/" class="wordmark"><span>EdgeVex</span><span class="wordmark__badge">WORKFLOWS</span></a>
+          <p style="margin:0.5rem 0 0;font-size:0.88rem;">Automate the boring. Keep the edge.</p>
+        </div>
+        <div class="footer__links">
+          <a href="/guide/">Free Guide</a>
+          <a href="/vault/">$35 Vault</a>
+          <a href="/disclosure.html">Disclosure</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="mailto:hello@edgevex.com">hello@edgevex.com</a>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <div>Copyright 2026 EdgeVex Workflows. All rights reserved.</div>
+        <div>EdgeVex.com is an independent operational software workflow publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

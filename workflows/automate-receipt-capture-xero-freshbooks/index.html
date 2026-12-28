@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automate Receipt Capture into Xero &amp; FreshBooks | EdgeVex Workflows</title>
-  <meta name="description" content="Turn phone photos and emailed receipts into standardized, coded, audit-ready attachments in Xero and FreshBooks in 10 minutes with Make.com or n8n.">
+  <title>Automate Receipt Capture into Xero &amp; FreshBooks Guide</title>
+  <meta name="description" content="Set up a 10-minute Google Drive and Vision OCR pipeline in Make.com or n8n to rename, code, and attach receipts into Xero and FreshBooks cleanly.">
   <link rel="canonical" href="https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdgeVex Workflows">
+  <meta property="og:title" content="Automate Receipt Capture into Xero &amp; FreshBooks Guide">
+  <meta property="og:description" content="Set up a 10-minute Google Drive and Vision OCR pipeline in Make.com or n8n to rename, code, and attach receipts into Xero and FreshBooks cleanly.">
+  <meta property="og:url" content="https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/">
+  <meta property="og:image" content="https://edgevex.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automate Receipt Capture into Xero &amp; FreshBooks Guide">
+  <meta name="twitter:description" content="Set up a 10-minute Google Drive and Vision OCR pipeline in Make.com or n8n to rename, code, and attach receipts into Xero and FreshBooks cleanly.">
+  <meta name="twitter:image" content="https://edgevex.com/assets/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -15,16 +25,41 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
+        "@type": "Organization",
+        "@id": "https://edgevex.com/#organization",
+        "name": "EdgeVex Workflows",
+        "url": "https://edgevex.com",
+        "email": "hello@edgevex.com",
+        "description": "Practical AI and finance-ops workflow automation for solo business owners, freelancers, and managers.",
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://edgevex.com/#sherwin-jefthas",
+        "name": "Sherwin Jefthas",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://edgevex.com/#organization" },
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/#article",
         "headline": "Automate Receipt Capture into Xero and FreshBooks Without Manual Typing",
+        "description": "Set up a 10-minute Google Drive and Vision OCR pipeline in Make.com or n8n to rename, code, and attach receipts into Xero and FreshBooks cleanly.",
+        "image": "https://edgevex.com/assets/og-card.png",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
-        "author": { "@type": "Organization", "name": "EdgeVex Workflows", "url": "https://edgevex.com/" },
-        "publisher": { "@type": "Organization", "name": "EdgeVex Workflows", "url": "https://edgevex.com/" },
+        "dateModified": "2026-12-28",
+        "author": { "@id": "https://edgevex.com/#sherwin-jefthas" },
+        "publisher": { "@id": "https://edgevex.com/#organization" },
         "mainEntityOfPage": "https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/"
       },
       {
         "@type": "HowTo",
+        "@id": "https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/#howto",
         "name": "Automate Receipt OCR into Xero and FreshBooks",
         "totalTime": "PT10M",
         "step": [
@@ -38,21 +73,22 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/#faq",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "Does Vision OCR handle crumpled thermal paper receipts accurately?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Modern vision models read faded or slightly skewed thermal receipts reliably when photographed in decent light. Our blueprint flags any receipt where subtotal plus tax does not match the printed total." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Modern vision models read faded or slightly skewed thermal receipts reliably when photographed in decent light. The EdgeVex receipt blueprint flags any receipt where subtotal plus tax does not match the printed total." }
           },
           {
             "@type": "Question",
             "name": "Will this replace my bookkeeper or tax advisor?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. This is an operational document-filing workflow that prepares clean, coded draft records and attachments. Your bookkeeper or accountant still reviews tax treatment and final filings." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Automated receipt capture is an operational document-filing workflow that prepares clean, coded draft records and attachments. Your bookkeeper or accountant still reviews tax treatment and final filings." }
           },
           {
             "@type": "Question",
             "name": "How does it handle UK VAT, Canadian GST/HST, or Australian GST?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The JSON schema captures tax_amount and tax_rate separately from total_amount so you can map your regional tax code directly in Xero or FreshBooks." }
+            "acceptedAnswer": { "@type": "Answer", "text": "The strict JSON schema captures tax_amount and tax_rate separately from total_amount so you can map your regional tax code directly in Xero or FreshBooks." }
           },
           {
             "@type": "Question",
@@ -60,59 +96,78 @@
             "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add a 2-node Gmail rule that saves emailed receipt PDFs directly into the same Receipts-Inbox Google Drive folder." }
           }
         ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edgevex.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://edgevex.com/workflows/" },
+          { "@type": "ListItem", "position": 3, "name": "Automate Receipt Capture", "item": "https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/" }
+        ]
       }
     ]
   }
   </script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="container masthead__inner">
-      <a href="/" class="wordmark" aria-label="EdgeVex Workflows Home">
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="brand" aria-label="EdgeVex Workflows Home">
+        <span class="brand__mark" aria-hidden="true">EV</span>
         <span>EdgeVex</span>
-        <span class="wordmark__badge">WORKFLOWS</span>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#library" class="nav__link">Workflows</a>
-        <a href="/#comparisons" class="nav__link">Comparisons</a>
-        <a href="/guide/" class="nav__link">Free Guide</a>
-        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+        <a href="/vs/" class="nav-link">Comparisons</a>
+        <a href="/guide/" class="nav-link">Free Guide</a>
       </nav>
+      <div class="nav-right">
+        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-nav">
+      <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+      <a href="/vs/" class="nav-link">Comparisons</a>
+      <a href="/guide/" class="nav-link">Free Guide</a>
+      <a href="/vault/" class="btn btn--primary">Get the $35 Vault</a>
     </div>
   </header>
 
-  <main class="section section--compact">
+  <main class="band band--tight band--white">
     <article class="container container--reading article-body">
       <div class="disclosure-banner">
         <strong>Editorial &amp; Partner Disclosure:</strong> This guide covers factual software automation workflows only and does not provide tax or accounting advice. Some links below are partner links (<a href="/disclosure.html">full disclosure</a>).
       </div>
 
-      <span class="pillar-tag">Pillar 01: Finance-Ops Guide</span>
+      <span class="pill pill--sienna">Pillar 01: Finance-Ops Guide</span>
       <h1 style="margin-top:0.85rem;">Automate Receipt Capture into Xero and FreshBooks Without Manual Typing</h1>
       <div class="meta-row">
-        <span>Published: 2026-12-21</span>
-        <span>Updated: 2026-12-21</span>
+        <span>Written by Sherwin Jefthas, Founder of EdgeVex Workflows</span>
+        <span>Last updated: December 28, 2026</span>
         <span>Setup time: 10 minutes</span>
         <span>Time saved: 2.5 hrs/wk</span>
       </div>
 
       <div class="quick-answer">
         <div class="quick-answer__label">Quick Answer</div>
-        <p>Drop phone-scanned or emailed receipts into one Google Drive folder watched by Make.com or n8n. A vision model extracts merchant, date, tax, and total into strict JSON, looks up your chart-of-accounts category in Google Sheets, renames the file consistently, and attaches a coded draft expense in Xero or FreshBooks.</p>
+        <p>Solo operators can automate receipt capture into Xero and FreshBooks in 10 minutes by dropping phone photos and PDFs into one Google Drive folder watched by Make.com ($9/month) or n8n. Vision OCR extracts merchant, date, tax, and total for ~$0.01 per receipt, looks up account codes in Google Sheets, and saves 2.5 hours weekly.</p>
       </div>
 
       <p>
         Every solo operator knows the month-end receipt scramble: 45 software charges, three coffee meetings, a hotel folio, and a hardware receipt sitting half in your camera roll and half in Gmail. When you leave receipt capture until the end of the quarter, you either lose legitimate deductions or waste a full Sunday matching bank feed lines to blurry photos.
       </p>
+
+      <h2>How does the Google Drive to Xero and FreshBooks receipt pipeline work?</h2>
       <p>
-        You do not need an expensive per-seat expense platform to fix this. By routing every receipt into a single cloud folder and running a lightweight OCR-to-accounting pipeline, each receipt is renamed, archived by month, categorized against your exact account codes, and attached to a draft record in under 30 seconds.
+        A Google Drive to Xero and FreshBooks receipt pipeline uses four automated nodes in Make.com or n8n: a Google Drive inbox trigger, multimodal Vision OCR extraction, a Google Sheets merchant-to-code lookup table, and a Draft Expense writer. Each receipt is renamed, archived by month, and attached to a coded draft record in under 30 seconds.
       </p>
 
-      <h2>Receipt Pipeline Architecture</h2>
       <div class="blueprint-card" style="margin:1.5rem 0 2rem;">
         <div class="blueprint-card__header">
           <span class="blueprint-card__title">Architecture: 02-receipt-ocr-xero-freshbooks.json</span>
-          <span class="mono-badge">Zero Per-Seat SaaS Fees</span>
+          <span class="pill pill--emerald">Zero Per-Seat SaaS Fees</span>
         </div>
         <div class="blueprint-card__canvas">
           <svg class="wf-svg" viewBox="0 0 680 140" role="img" aria-label="Receipt OCR workflow from Google Drive Inbox to Vision OCR to Account Code Lookup to Xero or FreshBooks">
@@ -135,7 +190,11 @@
         </div>
       </div>
 
-      <h2>Comparing Receipt Capture Options</h2>
+      <h2>How does Vision OCR in Make.com compare to built-in accounting receipt apps?</h2>
+      <p>
+        Running Vision OCR inside Make.com ($9/month) or n8n costs roughly $0.01 per receipt while giving solo operators standardized <code>YYYY-MM-DD_Vendor_Total</code> Google Drive backups and an editable Google Sheets category table. Built-in mobile apps lock files inside one vendor and lack custom routing, while manual shoebox uploads burn 2.5+ hours weekly.
+      </p>
+
       <div class="table-wrap" style="margin:1.25rem 0 2rem;">
         <table>
           <thead>
@@ -169,7 +228,11 @@
         </table>
       </div>
 
-      <h2>6-Step Setup Walkthrough</h2>
+      <h2>How do you configure receipt OCR into Xero and FreshBooks in 6 steps?</h2>
+      <p>
+        Configuring automated receipt capture in <a href="/go/make" rel="sponsored nofollow noopener" target="_blank">Make.com</a> or n8n takes 10 minutes across six steps: create a Google Drive drop folder, watch new image and PDF uploads, extract JSON fields via Vision OCR, look up merchant account codes, rename and archive the file, and attach a draft expense in Xero or FreshBooks.
+      </p>
+
       <ol class="step-list">
         <li class="step-item">
           <div class="step-item__num">STEP 01</div>
@@ -179,7 +242,7 @@
         <li class="step-item">
           <div class="step-item__num">STEP 02</div>
           <h3>Watch the folder in Make.com or n8n</h3>
-          <p>Configure a Google Drive Watch Files in Folder trigger in <a href="/go/make" rel="sponsored noopener noreferrer">Make.com</a> or <a href="/go/n8n" rel="sponsored noopener noreferrer">n8n</a>. Filter for MIME types <code>image/jpeg</code>, <code>image/png</code>, and <code>application/pdf</code>, then download the file binary for the vision node.</p>
+          <p>Configure a Google Drive Watch Files in Folder trigger in <a href="/go/make" rel="sponsored nofollow noopener" target="_blank">Make.com</a> or n8n. Filter for MIME types <code>image/jpeg</code>, <code>image/png</code>, and <code>application/pdf</code>, then download the file binary for the vision node.</p>
         </li>
         <li class="step-item">
           <div class="step-item__num">STEP 03</div>
@@ -189,17 +252,17 @@
         <li class="step-item">
           <div class="step-item__num">STEP 04</div>
           <h3>Map merchants to your chart of accounts</h3>
-          <p>Maintain a simple 2-column Google Sheet mapping normalized merchant names (like <code>AWS</code>, <code>Delta Air Lines</code>, <code>Figma</code>) to your exact accounting code (such as <code>429 - Software Subscriptions</code> or <code>493 - Travel</code>). Whenever a brand-new merchant appears, assign it to a temporary <code>999 - Review</code> bucket and notify yourself once.</p>
+          <p>Maintain a simple 2-column Google Sheet mapping normalized merchant names (like <code>AWS</code>, <code>Delta Air Lines</code>, <code>Figma</code>) to your exact accounting code (such as <code>429 - Software Subscriptions</code> or <code>493 - Travel</code>). Whenever a brand-new merchant appears, assign a temporary <code>999 - Review</code> bucket and notify yourself once.</p>
         </li>
         <li class="step-item">
           <div class="step-item__num">STEP 05</div>
           <h3>Rename and archive the original file</h3>
-          <p>Rename the file in Google Drive using the deterministic format <code>YYYY-MM-DD_Merchant_Total.pdf</code> (for example, <code>2026-12-21_Cloudflare_20.00.pdf</code>) and move it from <code>Receipts-Inbox</code> into <code>Receipts-Archive/2026-12/</code>. Your cloud drive now acts as an independent, audit-ready backup even if you switch accounting platforms later.</p>
+          <p>Rename the file in Google Drive using the deterministic format <code>YYYY-MM-DD_Merchant_Total.pdf</code> (for example, <code>2026-12-28_Cloudflare_20.00.pdf</code>) and move the renamed file from <code>Receipts-Inbox</code> into <code>Receipts-Archive/2026-12/</code>. Your cloud drive now acts as an independent, audit-ready backup even if you switch accounting platforms later.</p>
         </li>
         <li class="step-item">
           <div class="step-item__num">STEP 06</div>
           <h3>Create the Draft Expense in Xero or FreshBooks</h3>
-          <p>Send the structured fields to <a href="/go/xero" rel="sponsored noopener noreferrer">Xero</a> (Create Draft Bill or Spend Money Draft) or <a href="/go/freshbooks" rel="sponsored noopener noreferrer">FreshBooks</a> (Create Expense) and attach the renamed file. When the transaction clears your bank feed 48 hours later, Xero or FreshBooks automatically suggests a green 1-click match.</p>
+          <p>Send the structured fields to Xero (Create Draft Bill or Spend Money Draft) or FreshBooks (Create Expense) and attach the renamed file. When the transaction clears your bank feed 48 hours later, Xero or FreshBooks automatically suggests a green 1-click match.</p>
         </li>
       </ol>
 
@@ -207,28 +270,28 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>Does Vision OCR handle crumpled thermal paper receipts accurately?</summary>
-          <p>Modern vision models read faded or slightly skewed thermal receipts reliably when photographed in decent light. Our blueprint flags any receipt where subtotal plus tax does not match the printed total.</p>
+          <p>Modern vision models read faded or slightly skewed thermal receipts reliably when photographed in decent light. The EdgeVex receipt blueprint flags any receipt where subtotal plus tax does not match the printed total.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" open>
           <summary>Will this replace my bookkeeper or tax advisor?</summary>
-          <p>No. This is an operational document-filing workflow that prepares clean, coded draft records and attachments. Your bookkeeper or accountant still reviews tax treatment and final filings.</p>
+          <p>No. Automated receipt capture is an operational document-filing workflow that prepares clean, coded draft records and attachments. Your bookkeeper or accountant still reviews tax treatment and final filings.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" open>
           <summary>How does it handle UK VAT, Canadian GST/HST, or Australian GST?</summary>
-          <p>The JSON schema captures <code>tax_amount</code> and <code>tax_rate</code> separately from <code>total_amount</code> so you can map your regional tax code directly in Xero or FreshBooks.</p>
+          <p>The strict JSON schema captures <code>tax_amount</code> and <code>tax_rate</code> separately from <code>total_amount</code> so you can map your regional tax code directly in Xero or FreshBooks.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" open>
           <summary>Can I also forward emailed software receipts into the same pipeline?</summary>
           <p>Yes. Add a 2-node Gmail rule that saves emailed receipt PDFs directly into the same <code>Receipts-Inbox</code> Google Drive folder.</p>
         </details>
       </div>
 
       <div class="card--dark" style="margin-top:2.5rem;">
-        <span class="mono-badge mono-badge--dark">READY TO IMPORT</span>
+        <span class="pill pill--dark">READY TO IMPORT</span>
         <h2 style="margin-top:0.85rem;border:none;padding:0;">Download 02-receipt-ocr-xero-freshbooks.json + 14 More</h2>
         <p>Import the tested Make.com and n8n JSON files, merchant lookup sheet template, and 10-minute setup checklist inside the $35 Automation Vault, or start with our free 15-workflow guide.</p>
         <div class="btn-group">
-          <a href="/vault/" class="btn btn--inverse">Get the $35 Vault</a>
+          <a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Buy the $35 Vault</a>
           <a href="/guide/" class="btn btn--primary">Get the Free Guide</a>
         </div>
       </div>
@@ -237,25 +300,58 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__top">
+      <div class="footer-grid">
         <div>
-          <a href="/" class="wordmark"><span>EdgeVex</span><span class="wordmark__badge">WORKFLOWS</span></a>
-          <p style="margin:0.5rem 0 0;font-size:0.88rem;">Automate the boring. Keep the edge.</p>
+          <a href="/" class="brand" style="color:#FFFFFF;">
+            <span class="brand__mark" aria-hidden="true">EV</span>
+            <span>EdgeVex</span>
+          </a>
+          <p style="margin:0.85rem 0 0;font-size:0.86rem;max-width:28ch;color:var(--ink-inverse-secondary);">
+            Automate the boring. Keep the edge. Practical B2B finance-ops and AI workflows.
+          </p>
         </div>
-        <div class="footer__links">
-          <a href="/guide/">Free Guide</a>
-          <a href="/vault/">$35 Vault</a>
-          <a href="/disclosure.html">Disclosure</a>
-          <a href="/privacy.html">Privacy</a>
-          <a href="/terms.html">Terms</a>
-          <a href="mailto:hello@edgevex.com">hello@edgevex.com</a>
+        <div>
+          <div class="footer__col-title">Product</div>
+          <ul class="footer__list">
+            <li><a href="/vault/">The $35 Vault</a></li>
+            <li><a href="/guide/">Free 15-Workflow Guide</a></li>
+            <li><a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" target="_blank" rel="noopener noreferrer">Direct Stripe Checkout</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Workflows</div>
+          <ul class="footer__list">
+            <li><a href="/workflows/">All Workflows</a></li>
+            <li><a href="/workflows/auto-triage-client-invoices/">Invoice Auto-Triage</a></li>
+            <li><a href="/workflows/automate-receipt-capture-xero-freshbooks/">Receipt OCR to Xero</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Comparisons</div>
+          <ul class="footer__list">
+            <li><a href="/vs/">All Comparisons</a></li>
+            <li><a href="/vs/make-vs-n8n/">Make.com vs. n8n</a></li>
+            <li><a href="/vs/xero-vs-freshbooks/">Xero vs. FreshBooks</a></li>
+            <li><a href="/vs/beehiiv-vs-kit/">beehiiv vs. Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Legal &amp; Contact</div>
+          <ul class="footer__list">
+            <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:hello@edgevex.com">hello@edgevex.com</a></li>
+          </ul>
         </div>
       </div>
-      <div class="footer__meta">
-        <div>Copyright 2026 EdgeVex Workflows. All rights reserved.</div>
-        <div>EdgeVex.com is an independent operational software workflow publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
+      <div class="footer__bottom">
+        <div>Copyright 2026 EdgeVex Workflows. Founded by Sherwin Jefthas. All rights reserved.</div>
+        <div>EdgeVex.com is an independent B2B finance-ops and AI workflow automation publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
       </div>
     </div>
   </footer>
+
+  <script src="/app.js" defer></script>
 </body>
 </html>

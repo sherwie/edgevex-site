@@ -1,25 +1,19 @@
-User-agent: *
+User-agent: Googlebot
 Allow: /
 
-User-agent: GPTBot
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
+User-agent: *
 Allow: /
 
 Sitemap: https://edgevex.com/sitemap.xml

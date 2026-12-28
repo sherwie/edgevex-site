@@ -1,11 +1,19 @@
-/* EdgeVex Workflows - Lightweight Interactive Proof Widgets */
+/* EdgeVex Workflows - Lightweight Multi-Page Interactive JS */
 (() => {
   'use strict';
 
-  const fmtCurrency = (n) =>
-    '$' + Math.round(n).toLocaleString('en-US');
+  /* 1. Mobile Navigation Drawer */
+  document.querySelectorAll('[data-nav-toggle]').forEach((btn) => {
+    const drawer = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!drawer) return;
+    btn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
+  });
 
-  /* Widget 1: Admin Leak ROI Calculator */
+  /* 2. Admin Leak ROI Calculator */
   document.querySelectorAll('[data-roi-calc]').forEach((root) => {
     const hoursInput = root.querySelector('[data-roi-hours]');
     const rateInput = root.querySelector('[data-roi-rate]');
@@ -27,7 +35,7 @@
       if (hoursLabel) hoursLabel.textContent = hours + ' hrs / wk';
       if (rateLabel) rateLabel.textContent = '$' + rate + ' / hr';
       if (annualHoursEl) annualHoursEl.textContent = annualHours.toLocaleString('en-US') + ' hrs';
-      if (annualCostEl) annualCostEl.textContent = fmtCurrency(annualCost);
+      if (annualCostEl) annualCostEl.textContent = '$' + Math.round(annualCost).toLocaleString('en-US');
       if (paybackEl) paybackEl.textContent = paybackMins + ' minutes';
     };
 
@@ -36,69 +44,38 @@
     update();
   });
 
-  /* Widget 2: Interactive 3-Tab Blueprint Inspector */
-  document.querySelectorAll('[data-inspector]').forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+  /* 3. Category Filter Tabs (/workflows/) */
+  document.querySelectorAll('[data-filter-group]').forEach((group) => {
+    const buttons = Array.from(group.querySelectorAll('[data-filter]'));
+    const cards = Array.from(group.querySelectorAll('[data-category]'));
 
-    const activate = (tab) => {
-      const targetId = tab.getAttribute('aria-controls');
-      tabs.forEach((btn) => {
-        const active = btn === tab;
-        btn.setAttribute('aria-selected', String(active));
-        btn.tabIndex = active ? 0 : -1;
-      });
-      panels.forEach((panel) => {
-        panel.hidden = panel.id !== targetId;
-      });
-    };
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => activate(tab));
-      tab.addEventListener('keydown', (e) => {
-        const i = tabs.indexOf(tab);
-        if (e.key === 'ArrowRight') {
-          const next = tabs[(i + 1) % tabs.length];
-          activate(next);
-          next.focus();
-        } else if (e.key === 'ArrowLeft') {
-          const prev = tabs[(i - 1 + tabs.length) % tabs.length];
-          activate(prev);
-          prev.focus();
-        }
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('is-active', active);
+        });
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.hidden = target !== 'all' && cat !== target;
+        });
       });
     });
   });
 
-  /* Widget 3: One-Click Copy Sample Prompt */
-  document.querySelectorAll('[data-copy-btn]').forEach((btn) => {
-    const sourceId = btn.getAttribute('data-copy-btn');
-    const source = document.getElementById(sourceId);
-    if (!source) return;
+  /* 4. Interactive Manifest Tabs (/vault/) */
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
 
-    const originalLabel = btn.textContent;
-    let timer = null;
-
-    btn.addEventListener('click', async () => {
-      const text = source.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (_) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-
-      btn.textContent = 'Copied to clipboard';
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        btn.textContent = originalLabel;
-      }, 2000);
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('aria-controls');
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        panels.forEach((p) => { p.hidden = p.id !== id; });
+      });
     });
   });
 })();

@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How to Auto-Triage Client &amp; Vendor Invoices (Make.com, n8n, Xero) | EdgeVex Workflows</title>
-  <meta name="description" content="Build a 12-minute invoice triage workflow that parses PDF attachments from Gmail into strict JSON, checks for duplicates in Google Sheets, and creates draft bills in Xero or FreshBooks.">
+  <title>Auto-Triage Client Invoices with Make, n8n, and Xero</title>
+  <meta name="description" content="Build a 12-minute Make.com or n8n invoice triage workflow that parses Gmail PDFs to JSON, checks Google Sheets duplicates, and drafts Xero bills.">
   <link rel="canonical" href="https://edgevex.com/workflows/auto-triage-client-invoices/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdgeVex Workflows">
+  <meta property="og:title" content="Auto-Triage Client Invoices with Make, n8n, and Xero">
+  <meta property="og:description" content="Build a 12-minute Make.com or n8n invoice triage workflow that parses Gmail PDFs to JSON, checks Google Sheets duplicates, and drafts Xero bills.">
+  <meta property="og:url" content="https://edgevex.com/workflows/auto-triage-client-invoices/">
+  <meta property="og:image" content="https://edgevex.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Auto-Triage Client Invoices with Make, n8n, and Xero">
+  <meta name="twitter:description" content="Build a 12-minute Make.com or n8n invoice triage workflow that parses Gmail PDFs to JSON, checks Google Sheets duplicates, and drafts Xero bills.">
+  <meta name="twitter:image" content="https://edgevex.com/assets/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -15,16 +25,41 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
+        "@type": "Organization",
+        "@id": "https://edgevex.com/#organization",
+        "name": "EdgeVex Workflows",
+        "url": "https://edgevex.com",
+        "email": "hello@edgevex.com",
+        "description": "Practical AI and finance-ops workflow automation for solo business owners, freelancers, and managers.",
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://edgevex.com/#sherwin-jefthas",
+        "name": "Sherwin Jefthas",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://edgevex.com/#organization" },
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://edgevex.com/workflows/auto-triage-client-invoices/#article",
         "headline": "How to Auto-Triage Client and Vendor Invoices with Make.com, n8n, and Xero",
+        "description": "Build a 12-minute Make.com or n8n invoice triage workflow that parses Gmail PDFs to JSON, checks Google Sheets duplicates, and drafts Xero bills.",
+        "image": "https://edgevex.com/assets/og-card.png",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
-        "author": { "@type": "Organization", "name": "EdgeVex Workflows", "url": "https://edgevex.com/" },
-        "publisher": { "@type": "Organization", "name": "EdgeVex Workflows", "url": "https://edgevex.com/" },
+        "dateModified": "2026-12-28",
+        "author": { "@id": "https://edgevex.com/#sherwin-jefthas" },
+        "publisher": { "@id": "https://edgevex.com/#organization" },
         "mainEntityOfPage": "https://edgevex.com/workflows/auto-triage-client-invoices/"
       },
       {
         "@type": "HowTo",
+        "@id": "https://edgevex.com/workflows/auto-triage-client-invoices/#howto",
         "name": "Auto-Triage PDF Invoices into Google Sheets and Xero",
         "totalTime": "PT12M",
         "step": [
@@ -38,27 +73,37 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://edgevex.com/workflows/auto-triage-client-invoices/#faq",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "Does this workflow pay invoices automatically without my approval?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. The workflow only creates bills in Draft status inside Xero or FreshBooks. You still review the line items and trigger payment manually." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The EdgeVex invoice triage workflow only creates bills in Draft status inside Xero or FreshBooks. Business owners still review the line items and trigger payment manually during their weekly finance check." }
           },
           {
             "@type": "Question",
             "name": "What happens if a vendor sends the same invoice twice?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Step 4 checks a composite key made from normalized vendor_name and invoice_number in Google Sheets. If that key already exists, the run stops and logs a duplicate warning instead of creating a second bill." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Step 4 checks a composite key made from normalized vendor_name and invoice_number in Google Sheets. If that key already exists, the Make.com or n8n run stops and logs a duplicate warning instead of creating a second bill." }
           },
           {
             "@type": "Question",
             "name": "How much does it cost to run this workflow each month?",
-            "acceptedAnswer": { "@type": "Answer", "text": "For a solo business processing 40 to 120 invoices per month, Make.com Core ($9/month) or self-hosted n8n plus OpenAI API calls typically totals under $12 per month." }
+            "acceptedAnswer": { "@type": "Answer", "text": "For a solo business processing 40 to 120 invoices per month, Make.com Core ($9/month) or self-hosted n8n ($6/month VPS) plus OpenAI API calls typically totals under $12 per month." }
           },
           {
             "@type": "Question",
             "name": "Can I use FreshBooks instead of Xero?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Swap the final Xero Create Bill node for FreshBooks Create Expense or Bill and map the same JSON output fields." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Swap the final Xero Create Bill node for FreshBooks Create Expense or Bill and map the exact same JSON output fields." }
           }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://edgevex.com/workflows/auto-triage-client-invoices/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edgevex.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://edgevex.com/workflows/" },
+          { "@type": "ListItem", "position": 3, "name": "Auto-Triage Client Invoices", "item": "https://edgevex.com/workflows/auto-triage-client-invoices/" }
         ]
       }
     ]
@@ -66,57 +111,63 @@
   </script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="container masthead__inner">
-      <a href="/" class="wordmark" aria-label="EdgeVex Workflows Home">
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="brand" aria-label="EdgeVex Workflows Home">
+        <span class="brand__mark" aria-hidden="true">EV</span>
         <span>EdgeVex</span>
-        <span class="wordmark__badge">WORKFLOWS</span>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#library" class="nav__link">Workflows</a>
-        <a href="/#comparisons" class="nav__link">Comparisons</a>
-        <a href="/guide/" class="nav__link">Free Guide</a>
-        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+        <a href="/vs/" class="nav-link">Comparisons</a>
+        <a href="/guide/" class="nav-link">Free Guide</a>
       </nav>
+      <div class="nav-right">
+        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-nav">
+      <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+      <a href="/vs/" class="nav-link">Comparisons</a>
+      <a href="/guide/" class="nav-link">Free Guide</a>
+      <a href="/vault/" class="btn btn--primary">Get the $35 Vault</a>
     </div>
   </header>
 
-  <main class="section section--compact">
+  <main class="band band--tight band--white">
     <article class="container container--reading article-body">
       <div class="disclosure-banner">
         <strong>Editorial &amp; Partner Disclosure:</strong> This guide documents factual operational software workflows only and is not tax, accounting, or legal advice. Some tool links use our partner redirects (<a href="/disclosure.html">full disclosure</a>).
       </div>
 
-      <span class="pillar-tag">Pillar 01: Finance-Ops Guide</span>
+      <span class="pill pill--sienna">Pillar 01: Finance-Ops Guide</span>
       <h1 style="margin-top:0.85rem;">How to Auto-Triage Client &amp; Vendor Invoices with Make.com, n8n, and Xero</h1>
       <div class="meta-row">
-        <span>Published: 2026-12-21</span>
-        <span>Updated: 2026-12-21</span>
+        <span>Written by Sherwin Jefthas, Founder of EdgeVex Workflows</span>
+        <span>Last updated: December 28, 2026</span>
         <span>Setup time: 12 minutes</span>
         <span>Time saved: 3.5 hrs/wk</span>
       </div>
 
       <div class="quick-answer">
         <div class="quick-answer__label">Quick Answer</div>
-        <p>To auto-triage PDF invoices without manual data entry, watch a filtered Gmail billing label in Make.com or n8n, extract vendor, invoice number, due date, and tax totals using a strict JSON prompt, run a duplicate check in Google Sheets, and write a Draft Bill with the PDF attached directly into Xero or FreshBooks.</p>
+        <p>Solo operators can auto-triage PDF invoices in 12 minutes by watching a filtered Gmail billing label in Make.com ($9/month) or n8n, extracting vendor, invoice number, due date, and tax fields with a strict JSON prompt, checking Google Sheets for duplicates, and creating a Draft Bill with the PDF attached in Xero or FreshBooks to save 3.5 hours weekly.</p>
       </div>
 
       <p>
-        Manual invoice entry is one of the highest-friction admin leaks in a small service business. Every week, vendor PDFs, contractor bills, and software receipts land in your inbox across different layouts, currencies, and date formats. Opening each PDF, typing five numbers into your accounting ledger, checking whether you already logged it last Tuesday, and filing the attachment easily burns 3 to 4 hours per week.
-      </p>
-      <p>
-        The mistake most operators make when trying to automate billing is wiring a brittle OCR template that breaks the moment a vendor changes their invoice layout. A better pattern pairs a narrow Gmail filter with a schema-locked LLM parser, a deterministic duplicate check in Google Sheets, and a Draft-only accounting write. You eliminate 95% of the typing while keeping 100% human approval before money leaves your bank account.
+        Manual invoice entry is one of the highest-friction admin leaks in a small service business. Every week, vendor PDFs, contractor bills, and software receipts land in your inbox across different layouts, currencies, and date formats. Opening each PDF, typing five numbers into your accounting ledger, checking whether you already logged that invoice last Tuesday, and filing the attachment easily burns 3 to 4 hours per week.
       </p>
 
-      <h2>System Architecture</h2>
+      <h2>How does an automated Gmail-to-Xero invoice triage architecture work?</h2>
       <p>
-        Keep the pipeline linear and easy to audit. Every step has one clear job and fails safely to a review queue if a PDF is unreadable or a total looks unusual.
+        An automated Gmail-to-Xero invoice triage pipeline connects four linear modules in Make.com ($9/month) or n8n: a filtered Gmail Watch trigger, a strict JSON LLM parser, a Google Sheets composite-key duplicate check, and a Draft-only Xero or FreshBooks bill writer. That four-node structure cuts 3.5 hours of manual weekly data entry down to 10 minutes while keeping 100% human approval before payment.
       </p>
 
       <div class="blueprint-card" style="margin:1.5rem 0 2rem;">
         <div class="blueprint-card__header">
           <span class="blueprint-card__title">Architecture: 01-invoice-triage.json</span>
-          <span class="mono-badge">4 Core Nodes + 1 Guardrail Branch</span>
+          <span class="pill pill--emerald">4 Core Nodes + 1 Guardrail Branch</span>
         </div>
         <div class="blueprint-card__canvas">
           <svg class="wf-svg" viewBox="0 0 680 140" role="img" aria-label="Workflow architecture from Gmail Billing Label to Strict JSON Parser to Google Sheets Dedupe to Xero Draft Bill">
@@ -139,9 +190,9 @@
         </div>
       </div>
 
-      <h2>Comparing Three Ways to Process Invoices</h2>
+      <h2>What is the cheapest way to automate invoice processing for a small business?</h2>
       <p>
-        Before building, compare the maintenance cost and accuracy of the three common approaches for solo teams processing 30 to 200 bills a month.
+        Running a Make.com Core plan ($9/month) or self-hosted n8n ($6/month VPS) with OpenAI API JSON parsing costs $9 to $12 per month for 40 to 120 invoices, compared to $25 to $60 per month for dedicated AP OCR tools like Dext or Hubdoc. Solo operators save roughly 3.3 hours every week over manual Xero typing and avoid per-client SaaS fees.
       </p>
 
       <div class="table-wrap" style="margin:1.25rem 0 2rem;">
@@ -177,9 +228,9 @@
         </table>
       </div>
 
-      <h2>6-Step Implementation Guide</h2>
+      <h2>How do you build the 6-step invoice triage workflow in Make.com or n8n?</h2>
       <p>
-        You can build this workflow from scratch in <a href="/go/make" rel="sponsored noopener noreferrer">Make.com</a> or <a href="/go/n8n" rel="sponsored noopener noreferrer">n8n</a> in about 12 minutes, or import our pre-wired JSON blueprint from the Vault.
+        Building the invoice triage workflow in <a href="/go/make" rel="sponsored nofollow noopener" target="_blank">Make.com</a> or n8n takes 12 minutes across six deterministic steps: filter Gmail PDFs, watch the billing label, parse line items into strict JSON, deduplicate against Google Sheets, draft the bill in Xero or FreshBooks, and alert Slack for bills over $1,000.
       </p>
 
       <ol class="step-list">
@@ -196,7 +247,7 @@
         <li class="step-item">
           <div class="step-item__num">STEP 03</div>
           <h3>Parse the PDF with a strict JSON schema</h3>
-          <p>Extract the PDF text (using a built-in PDF text parser or vision model for scanned bills) and pass it to your LLM node with JSON mode enabled. Require ISO dates (<code>YYYY-MM-DD</code>), plain numeric totals with no currency symbols, and a boolean <code>needs_human_review</code> flag whenever the subtotal plus tax does not equal the grand total.</p>
+          <p>Extract the PDF text (using a built-in PDF text parser or vision model for scanned bills) and pass the extracted text to your LLM node with JSON mode enabled. Require ISO dates (<code>YYYY-MM-DD</code>), plain numeric totals with no currency symbols, and a boolean <code>needs_human_review</code> flag whenever subtotal plus tax does not equal the grand total.</p>
         </li>
         <li class="step-item">
           <div class="step-item__num">STEP 04</div>
@@ -206,7 +257,7 @@
         <li class="step-item">
           <div class="step-item__num">STEP 05</div>
           <h3>Write a Draft Bill to Xero or FreshBooks</h3>
-          <p>When the duplicate check returns zero matches, append the structured row to Google Sheets and call the Create Bill action in <a href="/go/xero" rel="sponsored noopener noreferrer">Xero</a> (or Create Expense in <a href="/go/freshbooks" rel="sponsored noopener noreferrer">FreshBooks</a>). Always set status to <code>DRAFT</code> and upload the original PDF binary as an attachment on the same record.</p>
+          <p>When the duplicate check returns zero matches, append the structured row to Google Sheets and call the Create Bill action in Xero (or Create Expense in FreshBooks). Always set status to <code>DRAFT</code> and upload the original PDF binary as an attachment on the same record.</p>
         </li>
         <li class="step-item">
           <div class="step-item__num">STEP 06</div>
@@ -215,10 +266,13 @@
         </li>
       </ol>
 
-      <h2>Common Edge Cases to Handle Upfront</h2>
+      <h2>Which invoice edge cases break basic automation workflows?</h2>
+      <p>
+        Three recurring edge cases break fragile invoice automations: multi-currency Wise Business bills in USD, GBP, or EUR, negative credit notes mistaken for payable bills, and password-protected vendor PDFs. Adding a 3-letter ISO currency field, a document_type router, and a <code>99-Manual-Review</code> Gmail error handler prevents silent accounting errors in under 3 minutes.
+      </p>
       <ul>
-        <li><strong>Multi-currency vendor bills:</strong> If you pay international contractors via <a href="/go/wise" rel="sponsored noopener noreferrer">Wise Business</a>, capture the 3-letter ISO currency code (USD, GBP, EUR, CAD, AUD) in your JSON schema and pass it directly to Xero's CurrencyCode parameter so FX rates are not miscalculated in your home currency.</li>
-        <li><strong>Credit notes and negative totals:</strong> Instruct your parser prompt to set a <code>document_type</code> field (<code>invoice</code> vs. <code>credit_note</code>) and route credit notes to manual review so you do not accidentally log a refund as a payable bill.</li>
+        <li><strong>Multi-currency vendor bills:</strong> If you pay international contractors via Wise Business, capture the 3-letter ISO currency code (USD, GBP, EUR, CAD, AUD) in your JSON schema and pass the currency code directly to Xero's CurrencyCode parameter so FX rates are not miscalculated.</li>
+        <li><strong>Credit notes and negative totals:</strong> Instruct your parser prompt to set a <code>document_type</code> field (<code>invoice</code> vs. <code>credit_note</code>) and route credit notes to manual review so you do not log a refund as a payable bill.</li>
         <li><strong>Password-protected PDFs:</strong> Wrap your PDF extraction node in an error handler that applies a <code>99-Manual-Review</code> Gmail label and alerts you immediately rather than stopping the entire scenario.</li>
       </ul>
 
@@ -226,17 +280,17 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>Does this workflow pay invoices automatically without my approval?</summary>
-          <p>No. The workflow only creates bills in Draft status inside Xero or FreshBooks. You still review the line items and trigger payment manually during your weekly finance check.</p>
+          <p>No. The EdgeVex invoice triage workflow only creates bills in Draft status inside Xero or FreshBooks. Business owners still review the line items and trigger payment manually during their weekly finance check.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" open>
           <summary>What happens if a vendor sends the same invoice twice?</summary>
-          <p>Step 4 checks a composite key made from normalized <code>vendor_name</code> and <code>invoice_number</code> in Google Sheets. If that key already exists, the run stops and logs a duplicate warning instead of creating a second bill.</p>
+          <p>Step 4 checks a composite key made from normalized <code>vendor_name</code> and <code>invoice_number</code> in Google Sheets. If that key already exists, the Make.com or n8n run stops and logs a duplicate warning instead of creating a second bill.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" open>
           <summary>How much does it cost to run this workflow each month?</summary>
-          <p>For a solo business processing 40 to 120 invoices per month, Make.com Core ($9/month) or self-hosted n8n plus OpenAI API calls typically totals under $12 per month.</p>
+          <p>For a solo business processing 40 to 120 invoices per month, Make.com Core ($9/month) or self-hosted n8n ($6/month VPS) plus OpenAI API calls typically totals under $12 per month.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" open>
           <summary>Can I use FreshBooks instead of Xero?</summary>
           <p>Yes. Swap the final Xero Create Bill node for FreshBooks Create Expense or Bill and map the exact same JSON output fields.</p>
         </details>
@@ -244,11 +298,11 @@
 
       <!-- High-Contrast CTA Card -->
       <div class="card--dark" style="margin-top:2.5rem;">
-        <span class="mono-badge mono-badge--dark">SKIP THE MANUAL WIRING</span>
+        <span class="pill pill--dark">SKIP THE MANUAL WIRING</span>
         <h2 style="margin-top:0.85rem;border:none;padding:0;">Import 01-invoice-triage.json in 2 Clicks</h2>
         <p>This exact invoice triage workflow (plus 14 more finance-ops and client admin blueprints) is packaged inside the EdgeVex Automation Vault for a one-time $35 download, or grab our free 15-workflow field manual first.</p>
         <div class="btn-group">
-          <a href="/vault/" class="btn btn--inverse">Get the $35 Vault</a>
+          <a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Buy the $35 Vault</a>
           <a href="/guide/" class="btn btn--primary">Get the Free Guide</a>
         </div>
       </div>
@@ -257,25 +311,58 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__top">
+      <div class="footer-grid">
         <div>
-          <a href="/" class="wordmark"><span>EdgeVex</span><span class="wordmark__badge">WORKFLOWS</span></a>
-          <p style="margin:0.5rem 0 0;font-size:0.88rem;">Automate the boring. Keep the edge.</p>
+          <a href="/" class="brand" style="color:#FFFFFF;">
+            <span class="brand__mark" aria-hidden="true">EV</span>
+            <span>EdgeVex</span>
+          </a>
+          <p style="margin:0.85rem 0 0;font-size:0.86rem;max-width:28ch;color:var(--ink-inverse-secondary);">
+            Automate the boring. Keep the edge. Practical B2B finance-ops and AI workflows.
+          </p>
         </div>
-        <div class="footer__links">
-          <a href="/guide/">Free Guide</a>
-          <a href="/vault/">$35 Vault</a>
-          <a href="/disclosure.html">Disclosure</a>
-          <a href="/privacy.html">Privacy</a>
-          <a href="/terms.html">Terms</a>
-          <a href="mailto:hello@edgevex.com">hello@edgevex.com</a>
+        <div>
+          <div class="footer__col-title">Product</div>
+          <ul class="footer__list">
+            <li><a href="/vault/">The $35 Vault</a></li>
+            <li><a href="/guide/">Free 15-Workflow Guide</a></li>
+            <li><a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" target="_blank" rel="noopener noreferrer">Direct Stripe Checkout</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Workflows</div>
+          <ul class="footer__list">
+            <li><a href="/workflows/">All Workflows</a></li>
+            <li><a href="/workflows/auto-triage-client-invoices/">Invoice Auto-Triage</a></li>
+            <li><a href="/workflows/automate-receipt-capture-xero-freshbooks/">Receipt OCR to Xero</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Comparisons</div>
+          <ul class="footer__list">
+            <li><a href="/vs/">All Comparisons</a></li>
+            <li><a href="/vs/make-vs-n8n/">Make.com vs. n8n</a></li>
+            <li><a href="/vs/xero-vs-freshbooks/">Xero vs. FreshBooks</a></li>
+            <li><a href="/vs/beehiiv-vs-kit/">beehiiv vs. Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Legal &amp; Contact</div>
+          <ul class="footer__list">
+            <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:hello@edgevex.com">hello@edgevex.com</a></li>
+          </ul>
         </div>
       </div>
-      <div class="footer__meta">
-        <div>Copyright 2026 EdgeVex Workflows. All rights reserved.</div>
-        <div>EdgeVex.com is an independent operational software workflow publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
+      <div class="footer__bottom">
+        <div>Copyright 2026 EdgeVex Workflows. Founded by Sherwin Jefthas. All rights reserved.</div>
+        <div>EdgeVex.com is an independent B2B finance-ops and AI workflow automation publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
       </div>
     </div>
   </footer>
+
+  <script src="/app.js" defer></script>
 </body>
 </html>

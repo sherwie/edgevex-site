@@ -22,6 +22,7 @@ EdgeVex.com is an independent operational software workflow publisher focused st
 - [Automate Receipt Capture into Xero and FreshBooks](https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/): Step-by-step Google Drive and Vision OCR pipeline that renames, categorizes, and attaches phone-scanned or emailed receipts into Xero and FreshBooks.
 
 ## Tool Comparisons
+- [Make.com vs. Zapier (2026)](https://edgevex.com/vs/make-vs-zapier/): Real pricing and operations comparison of Make.com Core ($12/mo US for 10,000 credits) against Zapier Professional ($19.99/mo for 750 tasks, $89/mo at 5,000 tasks).
 - [Make.com vs. n8n for Solo Operators](https://edgevex.com/vs/make-vs-n8n/): Factual comparison of Make.com per-operation pricing ($9/mo) against n8n per-execution cloud ($20/mo) and self-hosted VPS ($6/mo) workflows.
 - [Xero vs. FreshBooks for Service Businesses](https://edgevex.com/vs/xero-vs-freshbooks/): Operational comparison of Xero double-entry reconciliation, Wise Business multi-currency feeds, and API depth against FreshBooks client invoicing and time tracking.
 - [beehiiv vs. Kit for Publishing and Digital Products](https://edgevex.com/vs/beehiiv-vs-kit/): Practical breakdown of beehiiv editorial newsletter growth tools against Kit tag-based automations for digital product sellers.

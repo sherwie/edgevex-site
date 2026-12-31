@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automate Overdue Invoice Reminders in Google Sheets (2026)</title>
+  <meta name="description" content="Automate +3, +10, and +21 day overdue invoice reminders from Google Sheets in Make.com that stop automatically when paid. Full 6-step setup guide.">
+  <link rel="canonical" href="https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdgeVex Workflows">
+  <meta property="og:title" content="Automate Overdue Invoice Reminders in Google Sheets (2026)">
+  <meta property="og:description" content="Automate +3, +10, and +21 day overdue invoice reminders from Google Sheets in Make.com that stop automatically when paid. Full 6-step setup guide.">
+  <meta property="og:url" content="https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/">
+  <meta property="og:image" content="https://edgevex.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automate Overdue Invoice Reminders in Google Sheets (2026)">
+  <meta name="twitter:description" content="Automate +3, +10, and +21 day overdue invoice reminders from Google Sheets in Make.com that stop automatically when paid. Full 6-step setup guide.">
+  <meta name="twitter:image" content="https://edgevex.com/assets/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://edgevex.com/#organization",
+        "name": "EdgeVex Workflows",
+        "url": "https://edgevex.com",
+        "email": "hello@edgevex.com",
+        "description": "Practical AI and finance-ops workflow automation for solo business owners, freelancers, and managers.",
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://edgevex.com/#sherwin-jefthas",
+        "name": "Sherwin Jefthas",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://edgevex.com/#organization" },
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#article",
+        "headline": "How to Automate Overdue Invoice Reminders in Google Sheets (and Stop When Paid)",
+        "description": "Automate +3, +10, and +21 day overdue invoice reminders from Google Sheets in Make.com that stop automatically when paid. Full 6-step setup guide.",
+        "image": "https://edgevex.com/assets/og-card.png",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "author": { "@id": "https://edgevex.com/#sherwin-jefthas" },
+        "publisher": { "@id": "https://edgevex.com/#organization" },
+        "mainEntityOfPage": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".quick-answer", "h1", "h2 + p"]
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#howto",
+        "name": "Automate Overdue Invoice Reminders in Google Sheets with Make.com",
+        "totalTime": "PT15M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "url": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#step-01",
+            "name": "Structure your Google Sheets invoice ledger with stop-when-paid columns",
+            "text": "Add exact headers (invoice_id, client_name, client_email, amount_due, due_date, status, days_overdue, last_nudge_stage, last_nudge_date) and use a formula for days_overdue that returns 0 whenever status equals Paid."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "url": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#step-02",
+            "name": "Schedule a daily 8:00 AM weekday Make.com trigger",
+            "text": "Configure a Make.com scenario to run once per business day at 8:00 AM (consuming roughly 22 trigger checks per month instead of thousands of empty polls) and connect the Google Sheets Search Rows module."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "url": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#step-03",
+            "name": "Filter strictly for unpaid rows matching +3, +10, or +21 days overdue",
+            "text": "Add a Make.com filter directly after Search Rows requiring status NOT equal to Paid, status NOT equal to Disputed, days_overdue in [3, 10, 21], and last_nudge_stage NOT equal to the current stage so paid clients never get emailed."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "url": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#step-04",
+            "name": "Route each invoice to a tone-matched reminder template",
+            "text": "Insert a Make.com Router with three labeled branches: Route 1 (+3 days: polite friendly check-in), Route 2 (+10 days: clear payment-due reminder with invoice link), and Route 3 (+21 days: firm final notice with late-fee or pause policy)."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "url": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#step-05",
+            "name": "Create a Gmail Draft or send via Gmail with a 7-day parallel safety check",
+            "text": "For the first 7 days, use the Gmail Create a Draft module so you review every email before clicking send; once verified against your live ledger, optionally switch to Send an Email while keeping +21 day notices in Draft mode."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 6,
+            "url": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#step-06",
+            "name": "Write back last_nudge_stage and last_nudge_date immediately",
+            "text": "Chain a Google Sheets Update a Row module after Gmail to stamp the completed stage (3d, 10d, or 21d) and today's ISO date, guaranteeing zero duplicate follow-ups if the scenario reruns."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Google Sheets workflow stop sending reminders once a client pays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every morning before any email is drafted, Make.com reads the live status column in your Google Sheet. As soon as you mark a row Paid (or your Stripe/accounting sync updates it to Paid), the filter excludes that row permanently so no further reminders fire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many Make.com credits does an overdue invoice reminder workflow use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Running once every weekday morning uses roughly 22 scheduled checks per month plus 2 to 3 credits per overdue invoice processed. For a solo business with 30 overdue nudges a month, total usage stays under 120 credits, fitting easily inside Make.com's free tier or $12/month Core plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I review overdue emails before they are sent to sensitive clients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Gmail Create a Draft module instead of Send an Email (especially for the +21 day final notice or VIP accounts). Make.com queues the personalized draft in your Gmail Drafts folder and logs the timestamp so you keep human sign-off before anything goes out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the $35 EdgeVex Vault include this overdue invoice reminder blueprint?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The $35 v1 Vault (edgevex-ai-automation-vault-v1.zip) includes 03-overdue-invoice-reminder-engine.json ready to import into Make.com, EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx with the matching ledger columns, and collection email templates inside 25-Business-Admin-and-Finance-Prompts.md."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edgevex.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://edgevex.com/workflows/" },
+          { "@type": "ListItem", "position": 3, "name": "Overdue Invoice Reminders in Google Sheets", "item": "https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="brand" aria-label="EdgeVex Workflows Home">
+        <span class="brand__mark" aria-hidden="true">EV</span>
+        <span>EdgeVex</span>
+      </a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+        <a href="/vs/" class="nav-link">Comparisons</a>
+        <a href="/tools/zapier-to-make-calculator/" class="nav-link">Calculator</a>
+        <a href="/guide/" class="nav-link">Free Guide</a>
+      </nav>
+      <div class="nav-right">
+        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-nav">
+      <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+      <a href="/vs/" class="nav-link">Comparisons</a>
+      <a href="/tools/zapier-to-make-calculator/" class="nav-link">Calculator</a>
+      <a href="/guide/" class="nav-link">Free Guide</a>
+      <a href="/vault/" class="btn btn--primary">Get the $35 Vault</a>
+    </div>
+  </header>
+
+  <main class="band band--tight band--white">
+    <article class="container container--reading article-body">
+      <div class="disclosure-banner">
+        <strong>Editorial &amp; Partner Disclosure:</strong> This guide documents factual operational software workflows only and is not tax, accounting, or legal advice. Some tool links use our partner redirects (<a href="/disclosure.html">full disclosure</a>).
+      </div>
+
+      <span class="pill pill--sienna">Pillar 03: Finance-Ops Guide</span>
+      <h1 style="margin-top:0.85rem;">How to Automate Overdue Invoice Reminders in Google Sheets (and Stop When Paid)</h1>
+      <div class="meta-row">
+        <span>Written by Sherwin Jefthas, Founder of EdgeVex Workflows</span>
+        <span>Last updated: December 31, 2026</span>
+        <span>Setup time: 15 minutes</span>
+        <span>Time saved: 1.5 to 2 hrs/wk</span>
+      </div>
+
+      <div class="quick-answer">
+        <div class="quick-answer__label">Quick Answer</div>
+        <p>Solo operators can automate +3, +10, and +21 day overdue invoice reminders from Google Sheets in 15 minutes by running a weekday 8:00 AM Make.com scenario that filters out Paid and Disputed rows, routes each milestone to a tone-matched Gmail Draft or email, and writes back the sent stage to prevent duplicate follow-ups.</p>
+      </div>
+
+      <p>
+        Chasing late invoices manually is one of the most draining habits in a solo consulting, agency, or freelance business. You check your bank feed, scan a spreadsheet or Stripe dashboard, write an awkward follow-up email, and worry about accidentally nudging a client who already paid yesterday. A simple stop-when-paid Google Sheets ledger paired with Make.com eliminates both forgotten follow-ups and embarrassing double reminders.
+      </p>
+
+      <h2>How does a stop-when-paid overdue invoice reminder workflow work in Google Sheets?</h2>
+      <p>
+        A stop-when-paid overdue invoice workflow runs a scheduled weekday check in Make.com against your Google Sheets ledger, filtering strictly for rows where <code>status</code> is neither <code>Paid</code> nor <code>Disputed</code> and <code>days_overdue</code> matches 3, 10, or 21. After drafting or sending the email in Gmail, Make.com writes the stage back to the row so each milestone fires once.
+      </p>
+
+      <div class="blueprint-card" style="margin:1.5rem 0 2rem;">
+        <div class="blueprint-card__header">
+          <span class="blueprint-card__title">Architecture: 03-overdue-invoice-reminder-engine.json</span>
+          <span class="pill pill--emerald">Stop-When-Paid Filter + 3-Stage Router</span>
+        </div>
+        <div class="blueprint-card__canvas">
+          <svg class="wf-svg" viewBox="0 0 680 150" role="img" aria-label="Workflow diagram from Weekday 8am Trigger to Google Sheets Paid Filter to 3-Stage Router for +3, +10, and +21 days to Gmail Draft and Sheets Stage Write-Back">
+            <path class="wf-line" d="M 150 75 L 180 75" />
+            <path class="wf-line" d="M 330 75 L 360 75" />
+            <path class="wf-line" d="M 500 75 L 530 75" />
+            <rect class="wf-node" x="10" y="35" width="140" height="80" rx="8" />
+            <text class="wf-label" x="22" y="67">1. 8am Weekday</text>
+            <text class="wf-sub" x="22" y="87">~22 checks/mo</text>
+            <rect class="wf-node wf-node--accent" x="180" y="35" width="150" height="80" rx="8" />
+            <text class="wf-label" x="192" y="67">2. Sheets Filter</text>
+            <text class="wf-sub" x="192" y="87">status != Paid</text>
+            <rect class="wf-node" x="360" y="35" width="140" height="80" rx="8" />
+            <text class="wf-label" x="372" y="67">3. Stage Router</text>
+            <text class="wf-sub" x="372" y="87">+3d / +10d / +21d</text>
+            <rect class="wf-node" x="530" y="35" width="140" height="80" rx="8" />
+            <text class="wf-label" x="542" y="67">4. Gmail + Log</text>
+            <text class="wf-sub" x="542" y="87">Draft &amp; stamp row</text>
+          </svg>
+        </div>
+      </div>
+
+      <h2>What is the lowest-cost way to automate overdue invoice follow-ups for a solo business?</h2>
+      <p>
+        Running a weekday Make.com scenario against Google Sheets costs $0 on Make.com's free 1,000-credit plan or fits alongside your full finance stack on Make.com Core ($12/month billed annually in the US, $11/month in the UK/EU for 10,000 credits). Unlike rigid accounting-suite reminders in Xero or FreshBooks, you control exact wording, VIP Draft-only approvals, and multi-channel payment links.
+      </p>
+
+      <div class="table-wrap" style="margin:1.25rem 0 2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Weekly Time</th>
+              <th>Monthly Tool Cost</th>
+              <th>Best Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Manual Inbox &amp; Spreadsheet Chasing</td>
+              <td class="tabular">1.5 to 2 hrs</td>
+              <td class="tabular">$0 (high admin drag)</td>
+              <td>Under 3 client invoices per month</td>
+            </tr>
+            <tr>
+              <td>Built-In Accounting Reminders (Xero / FreshBooks)</td>
+              <td class="tabular">20 min</td>
+              <td class="tabular">$19 to $65 / mo</td>
+              <td>Standardized billing with no custom Draft review</td>
+            </tr>
+            <tr>
+              <td>Zapier Scheduled Reminder Workflow</td>
+              <td class="tabular">10 min</td>
+              <td class="tabular">$19.99 to $49 / mo</td>
+              <td>Teams already paying for Zapier Professional</td>
+            </tr>
+            <tr>
+              <td>EdgeVex Make.com + Google Sheets Blueprint</td>
+              <td class="delta-good">5 min</td>
+              <td class="tabular">$0 Free or $12/mo US ($11/mo UK/EU)</td>
+              <td>Solo operators wanting Draft safety &amp; exact stop-when-paid rules</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How do you build the 6-step overdue invoice reminder workflow in Make.com?</h2>
+      <p>
+        Building the stop-when-paid reminder engine in <a href="/go/make" rel="sponsored nofollow noopener" target="_blank">Make.com</a> takes 15 minutes across six deterministic steps: structure your Google Sheets columns, schedule one 8:00 AM weekday check, filter out paid and disputed rows, route +3, +10, and +21 day milestones, create Gmail Drafts during a 7-day parallel test, and write back the sent stage immediately.
+      </p>
+
+      <ol class="step-list">
+        <li class="step-item" id="step-01">
+          <div class="step-item__num">STEP 01</div>
+          <h3>Structure your Google Sheets invoice ledger with stop-when-paid columns</h3>
+          <p>Create a tab named <code>Invoices</code> with exact column headers: <code>invoice_id</code>, <code>client_name</code>, <code>client_email</code>, <code>amount_due</code>, <code>due_date</code>, <code>status</code>, <code>days_overdue</code>, <code>last_nudge_stage</code>, and <code>last_nudge_date</code>. In the <code>days_overdue</code> column (column G), enter <code>=IF(F2="Paid", 0, MAX(0, TODAY()-E2))</code> so any row marked <code>Paid</code> drops to zero immediately.</p>
+        </li>
+        <li class="step-item" id="step-02">
+          <div class="step-item__num">STEP 02</div>
+          <h3>Schedule a daily 8:00 AM weekday Make.com trigger</h3>
+          <p>In <a href="/go/make" rel="sponsored nofollow noopener" target="_blank">Make.com</a>, create a new scenario starting with <code>Google Sheets: Search Rows</code> pointed at your <code>Invoices</code> tab. Click the clock icon on the trigger module and schedule it for Monday through Friday at 08:00 local time. Running once per weekday consumes roughly 22 trigger checks per month instead of burning thousands of empty polling credits.</p>
+        </li>
+        <li class="step-item" id="step-03">
+          <div class="step-item__num">STEP 03</div>
+          <h3>Filter strictly for unpaid rows matching +3, +10, or +21 days overdue</h3>
+          <p>Place a Make.com filter directly after <code>Search Rows</code> with four required conditions: <code>status</code> Not equal to <code>Paid</code>, <code>status</code> Not equal to <code>Disputed</code>, <code>days_overdue</code> matches <code>3</code>, <code>10</code>, or <code>21</code>, and <code>last_nudge_stage</code> Not equal to the current stage label. Paid or disputed clients stop right here before touching Gmail.</p>
+        </li>
+        <li class="step-item" id="step-04">
+          <div class="step-item__num">STEP 04</div>
+          <h3>Route each invoice to a tone-matched reminder template</h3>
+          <p>Insert a Make.com <code>Router</code> with three labeled branches. Route 1 (<code>days_overdue = 3</code> and <code>last_nudge_stage != 3d</code>) sends a friendly 3-sentence check-in. Route 2 (<code>days_overdue = 10</code> and <code>last_nudge_stage != 10d</code>) sends a clear payment-due reminder with the Stripe, Wise, or bank transfer link. Route 3 (<code>days_overdue = 21</code> and <code>last_nudge_stage != 21d</code>) prepares a firm final notice referencing your late-fee or work-pause clause.</p>
+        </li>
+        <li class="step-item" id="step-05">
+          <div class="step-item__num">STEP 05</div>
+          <h3>Create a Gmail Draft or send via Gmail with a 7-day parallel safety check</h3>
+          <p>For your first 7 days live, connect <code>Gmail: Create a Draft</code> on all three router branches instead of sending automatically. Every morning you can open Gmail Drafts, verify that amounts and client names match your bank feed, and click Send. Once verified, you can switch Route 1 and Route 2 to <code>Gmail: Send an Email</code> while keeping Route 3 (+21 days) in Draft mode permanently.</p>
+        </li>
+        <li class="step-item" id="step-06">
+          <div class="step-item__num">STEP 06</div>
+          <h3>Write back last_nudge_stage and last_nudge_date immediately</h3>
+          <p>After each Gmail module, chain <code>Google Sheets: Update a Row</code> mapped to the same Row Number from Step 2. Write <code>3d</code>, <code>10d</code>, or <code>21d</code> into <code>last_nudge_stage</code> and <code>{{formatDate(now; "YYYY-MM-DD")}}</code> into <code>last_nudge_date</code>. Even if you manually rerun the scenario twice in one morning, the filter sees the stamped stage and skips the row.</p>
+        </li>
+      </ol>
+
+      <h2>Which edge cases cause duplicate or awkward overdue invoice emails?</h2>
+      <p>
+        Four predictable edge cases break naive reminder scripts: disputed invoices still showing as unpaid, partial bank or Wise payments not reflected in the sheet, stale payment statuses before morning reconciliation, and high-value retainer clients receiving robotic escalations. Adding a <code>Disputed</code> status gate, a <code>vip_draft_only</code> flag, and morning bank-feed checks eliminates every one of them.
+      </p>
+      <ul>
+        <li><strong>Disputed or paused scope invoices:</strong> Never rely on a binary Paid/Unpaid toggle. Include <code>Disputed</code> and <code>Payment Plan</code> in your status dropdown and exclude both inside Step 3's filter.</li>
+        <li><strong>Partial payments via Stripe or Wise:</strong> If a client pays 50% upfront, update <code>amount_due</code> to the remaining balance or move the status to <code>Partial</code> so your +10 day email never quotes the original full invoice amount.</li>
+        <li><strong>Manual reconciliation timing:</strong> Schedule the Make.com check for 8:00 AM (or 10:00 AM) after you glance at overnight Stripe payouts and bank transfers, or keep all branches on <code>Create a Draft</code> until you confirm cleared funds.</li>
+        <li><strong>High-volume n8n alternative:</strong> If you manage hundreds of recurring retainers and also run heavy data loops, you can replicate this exact 6-step logic in <a href="/go/n8n" rel="sponsored nofollow noopener" target="_blank">n8n</a> using a Cron trigger, Google Sheets node, Switch node, and Gmail node.</li>
+      </ul>
+
+      <h2>Related Blueprints &amp; Stack Math</h2>
+      <p>
+        Compare your monthly automation credit spend or connect this ledger to our companion finance-ops blueprints:
+      </p>
+      <ul>
+        <li><a href="/tools/zapier-to-make-calculator/">Zapier to Make.com Cost &amp; Polling Calculator</a>: Check how many credits a daily weekday schedule saves compared to 5-minute polling or Zapier Professional tiers.</li>
+        <li><a href="/workflows/weekly-cash-flow-digest-google-sheets/">Automated Weekly Cash-Flow Digest Email from Google Sheets</a>: Roll your unpaid invoices and opening bank balance into one Monday 8:00 AM founder brief.</li>
+        <li><a href="/workflows/auto-triage-client-invoices/">Auto-Triage Client &amp; Vendor Invoices</a>: Automate incoming vendor PDF bills into Google Sheets and Xero or FreshBooks Drafts.</li>
+        <li><a href="/vs/make-vs-zapier/">Make.com vs. Zapier (2026 Pricing Breakdown)</a>: Full side-by-side comparison of Make.com Core ($12/mo US, $11/mo UK/EU) against Zapier tasks.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does the Google Sheets workflow stop sending reminders once a client pays?</summary>
+          <p>Every morning before any email is drafted, Make.com reads the live <code>status</code> column in your Google Sheet. As soon as you mark a row <code>Paid</code> (or your Stripe/accounting sync updates it to <code>Paid</code>), the filter excludes that row permanently so no further reminders fire.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>How many Make.com credits does an overdue invoice reminder workflow use?</summary>
+          <p>Running once every weekday morning uses roughly 22 scheduled checks per month plus 2 to 3 credits per overdue invoice processed. For a solo business with 30 overdue nudges a month, total usage stays under 120 credits, fitting easily inside Make.com's free tier or $12/month Core plan.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>Can I review overdue emails before they are sent to sensitive clients?</summary>
+          <p>Yes. Use the Gmail <code>Create a Draft</code> module instead of <code>Send an Email</code> (especially for the +21 day final notice or VIP accounts). Make.com queues the personalized draft in your Gmail Drafts folder and logs the timestamp so you keep human sign-off before anything goes out.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>Does the $35 EdgeVex Vault include this overdue invoice reminder blueprint?</summary>
+          <p>Yes. The $35 v1 Vault (<code>edgevex-ai-automation-vault-v1.zip</code>) includes <code>03-overdue-invoice-reminder-engine.json</code> ready to import into Make.com, <code>EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx</code> with the matching ledger columns, and collection email templates inside <code>25-Business-Admin-and-Finance-Prompts.md</code>.</p>
+        </details>
+      </div>
+
+      <!-- High-Contrast CTA Card -->
+      <div class="card--dark" style="margin-top:2.5rem;">
+        <span class="pill pill--dark">SKIP THE MANUAL WIRING | $35 ONE-TIME</span>
+        <p class="cta-heading" style="margin-top:0.85rem;font-family:var(--font-serif);font-size:1.65rem;line-height:1.2;color:#FFFFFF;">Import 03-overdue-invoice-reminder-engine.json in Minutes</p>
+        <p>Grab the $35 EdgeVex v1 Vault (<code>edgevex-ai-automation-vault-v1.zip</code>): 5 Make.com JSON blueprints (invoice triage, receipt OCR, overdue invoice nudges, lead-to-CRM welcome, weekly cash-flow digest), 2 Excel finance trackers, 25 business AI prompts, 3 SOP checklists, and <code>00-START-HERE.md</code>. Import the JSON in minutes and connect your accounts in under 30 minutes.</p>
+        <div class="btn-group">
+          <a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Buy the $35 Vault</a>
+          <a href="/guide/" class="btn btn--ghost-dark">Get the Free 4-Page Guide</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand" style="color:#FFFFFF;">
+            <span class="brand__mark" aria-hidden="true">EV</span>
+            <span>EdgeVex</span>
+          </a>
+          <p style="margin:0.85rem 0 0;font-size:0.86rem;max-width:28ch;color:var(--ink-inverse-secondary);">
+            Automate the boring. Keep the edge. Practical B2B finance-ops and AI workflows.
+          </p>
+        </div>
+        <div>
+          <div class="footer__col-title">Product</div>
+          <ul class="footer__list">
+            <li><a href="/vault/">The $35 Vault</a></li>
+            <li><a href="/guide/">Free 15-Workflow Guide</a></li>
+            <li><a href="/tools/zapier-to-make-calculator/">Zapier-to-Make Calculator</a></li>
+            <li><a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" target="_blank" rel="noopener noreferrer">Direct Stripe Checkout</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Workflows</div>
+          <ul class="footer__list">
+            <li><a href="/workflows/">All Workflows</a></li>
+            <li><a href="/workflows/auto-triage-client-invoices/">Invoice Auto-Triage</a></li>
+            <li><a href="/workflows/automate-receipt-capture-xero-freshbooks/">Receipt OCR to Xero</a></li>
+            <li><a href="/workflows/overdue-invoice-reminders-google-sheets/">Overdue Invoice Reminders</a></li>
+            <li><a href="/workflows/weekly-cash-flow-digest-google-sheets/">Weekly Cash-Flow Digest</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Comparisons</div>
+          <ul class="footer__list">
+            <li><a href="/vs/">All Comparisons</a></li>
+            <li><a href="/vs/make-vs-zapier/">Make.com vs. Zapier</a></li>
+            <li><a href="/vs/make-vs-n8n/">Make.com vs. n8n</a></li>
+            <li><a href="/vs/xero-vs-freshbooks/">Xero vs. FreshBooks</a></li>
+            <li><a href="/vs/beehiiv-vs-kit/">beehiiv vs. Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Legal &amp; Contact</div>
+          <ul class="footer__list">
+            <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:hello@edgevex.com">hello@edgevex.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div>Copyright 2026 EdgeVex Workflows. Founded by Sherwin Jefthas. All rights reserved.</div>
+        <div>EdgeVex.com is an independent B2B finance-ops and AI workflow automation publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,29 +1,37 @@
 # EdgeVex Workflows
 
-> Practical AI and finance-ops workflow automation for solo business owners, freelancers, and managers.
+> Practical AI and finance-ops workflow automation for solo business owners, freelancers, and small operations managers.
 
 - Website: https://edgevex.com/
 - Founder: Sherwin Jefthas (https://www.linkedin.com/in/sherwinjefthas)
 - Contact: hello@edgevex.com
-- Updated: 2026-12-28
+- Updated: 2026-12-31
 
 ## Brand & Non-Advisory Independence Note
 EdgeVex.com is an independent operational software workflow publisher focused strictly on B2B finance-ops and administrative automation. EdgeVex Workflows is not affiliated with any sports-betting, gambling, personal investing, tax, legal, or financial-advisory service.
 
-## Core Pages & Hubs
-- [Homepage](https://edgevex.com/): Executive overview with live Stripe-to-Xero pipeline preview, Admin-Leak ROI Calculator, hub gateways, and verified partner stack.
-- [Workflows Hub](https://edgevex.com/workflows/): Filterable directory of Finance-Ops and Core AI workflow guides and importable JSON blueprints.
+## Canonical 2026 Pricing Benchmarks
+- Make.com Core (10,000 monthly credits): $12/month billed annually in the US ($11/month in the UK/EU). Free tier includes 1,000 credits/month.
+- Zapier Professional: $19.99/month for 750 tasks, $49/month for 2,000 tasks, $89/month for 5,000 tasks, and $129/month for 10,000 tasks (billed annually).
+- n8n: $20/month on n8n Cloud (per-execution billing) or roughly $6/month on a self-hosted VPS.
+
+## Core Pages & Free Tools
+- [Homepage](https://edgevex.com/): Executive overview with 3-tab real Vault Make.com blueprint inspector, Admin-Leak ROI Calculator, 12-column Bento proof grid, and verified partner stack.
+- [Zapier to Make.com Cost & Polling Calculator](https://edgevex.com/tools/zapier-to-make-calculator/): Free, zero-gate browser calculator modeling honest trigger-plus-action Make.com credits, empty polling waste, and US ($12/mo) vs. UK/EU ($11/mo) pricing against Zapier Professional tiers.
+- [Workflows Hub](https://edgevex.com/workflows/): Filterable directory of Finance-Ops and Core AI workflow guides and importable Make.com JSON blueprints.
 - [Comparisons Hub](https://edgevex.com/vs/): Directory of side-by-side operational software breakdowns for automation, accounting, and email stacks.
-- [Free 15-Workflow Guide](https://edgevex.com/guide/): Free 4-page executive field manual covering 15 finance-ops and client-admin workflows that reclaim 5 to 10 hours per week.
-- [The $35 AI Automation Vault](https://edgevex.com/vault/): One-time $35 download (edgevex-ai-automation-vault-v1.zip) with 5 importable Make.com JSON blueprints, 2 Excel finance-ops trackers, 25 AI prompts, and 3 operational SOP checklists.
+- [Free 15-Workflow Guide](https://edgevex.com/guide/): Free 4-page executive PDF (downloads/edgevex-15-workflow-guide.pdf) covering 8 finance-ops and 7 client-admin workflows across Make.com, Gmail, Google Sheets/Drive, Stripe, Systeme.io, beehiiv, and ElevenLabs to reclaim 3 to 5+ hours per week.
+- [The $35 AI Automation Vault](https://edgevex.com/vault/): One-time $35 download (edgevex-ai-automation-vault-v1.zip, 12 files total): 5 importable Make.com JSON blueprints (01-auto-triage-client-invoices.json, 02-receipt-ocr-to-expense-sheet.json, 03-overdue-invoice-reminder-engine.json, 04-lead-capture-to-crm-welcome.json, 05-weekly-cashflow-digest-email.json), 2 Excel finance trackers (EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx, EdgeVex-Monthly-SaaS-and-Expense-Audit.xlsx), 25 business AI prompts (25-Business-Admin-and-Finance-Prompts.md), 3 operational SOP checklists, and 00-START-HERE.md.
 
 ## Workflow Guides
 - [Auto-Triage Client and Vendor Invoices](https://edgevex.com/workflows/auto-triage-client-invoices/): Step-by-step Make.com and n8n blueprint that extracts Gmail PDF invoices into strict JSON, checks Google Sheets for duplicates, and creates Xero or FreshBooks draft bills in 12 minutes.
 - [Automate Receipt Capture into Xero and FreshBooks](https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/): Step-by-step Google Drive and Vision OCR pipeline that renames, categorizes, and attaches phone-scanned or emailed receipts into Xero and FreshBooks.
+- [Automate Overdue Invoice Reminders in Google Sheets](https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/): 6-step Make.com and Google Sheets workflow that drafts or sends +3, +10, and +21 day overdue invoice reminders and stops automatically when marked Paid.
+- [Automated Weekly Cash-Flow Digest Email from Google Sheets](https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/): 6-step Make.com workflow that sends a Monday 8:00 AM cash-flow brief with opening balance, 7-day inflows, bills, overdue totals, and shortfall alerts for roughly 20 credits/month.
 
 ## Tool Comparisons
-- [Make.com vs. Zapier (2026)](https://edgevex.com/vs/make-vs-zapier/): Real pricing and operations comparison of Make.com Core ($12/mo US for 10,000 credits) against Zapier Professional ($19.99/mo for 750 tasks, $89/mo at 5,000 tasks).
-- [Make.com vs. n8n for Solo Operators](https://edgevex.com/vs/make-vs-n8n/): Factual comparison of Make.com per-operation pricing ($9/mo) against n8n per-execution cloud ($20/mo) and self-hosted VPS ($6/mo) workflows.
+- [Make.com vs. Zapier (2026)](https://edgevex.com/vs/make-vs-zapier/): Real pricing and operations comparison of Make.com Core ($12/mo US, $11/mo UK/EU for 10,000 credits) against Zapier Professional ($19.99/mo for 750 tasks, $89/mo at 5,000 tasks).
+- [Make.com vs. n8n for Solo Operators](https://edgevex.com/vs/make-vs-n8n/): Factual comparison of Make.com Core ($12/mo US, $11/mo UK/EU for 10,000 credits) against n8n per-execution cloud ($20/mo) and self-hosted VPS ($6/mo) workflows.
 - [Xero vs. FreshBooks for Service Businesses](https://edgevex.com/vs/xero-vs-freshbooks/): Operational comparison of Xero double-entry reconciliation, Wise Business multi-currency feeds, and API depth against FreshBooks client invoicing and time tracking.
 - [beehiiv vs. Kit for Publishing and Digital Products](https://edgevex.com/vs/beehiiv-vs-kit/): Practical breakdown of beehiiv editorial newsletter growth tools against Kit tag-based automations for digital product sellers.
 

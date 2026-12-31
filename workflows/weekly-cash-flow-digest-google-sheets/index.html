@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Weekly Cash Flow Digest Email From Google Sheets</title>
+  <meta name="description" content="Build an automated Monday 8am weekly cash flow digest email from Google Sheets with Make.com. Track opening cash, inflows, bills, and shortfalls.">
+  <link rel="canonical" href="https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdgeVex Workflows">
+  <meta property="og:title" content="Automated Weekly Cash Flow Digest Email From Google Sheets">
+  <meta property="og:description" content="Build an automated Monday 8am weekly cash flow digest email from Google Sheets with Make.com. Track opening cash, inflows, bills, and shortfalls.">
+  <meta property="og:url" content="https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/">
+  <meta property="og:image" content="https://edgevex.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automated Weekly Cash Flow Digest Email From Google Sheets">
+  <meta name="twitter:description" content="Build an automated Monday 8am weekly cash flow digest email from Google Sheets with Make.com. Track opening cash, inflows, bills, and shortfalls.">
+  <meta name="twitter:image" content="https://edgevex.com/assets/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://edgevex.com/#organization",
+        "name": "EdgeVex Workflows",
+        "url": "https://edgevex.com",
+        "email": "hello@edgevex.com",
+        "description": "Practical AI and finance-ops workflow automation for solo business owners, freelancers, and managers.",
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://edgevex.com/#sherwin-jefthas",
+        "name": "Sherwin Jefthas",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://edgevex.com/#organization" },
+        "sameAs": [
+          "https://www.linkedin.com/in/sherwinjefthas"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#article",
+        "headline": "How to Build an Automated Weekly Cash-Flow Digest Email from Google Sheets",
+        "description": "Build an automated Monday 8am weekly cash flow digest email from Google Sheets with Make.com. Track opening cash, inflows, bills, and shortfalls.",
+        "image": "https://edgevex.com/assets/og-card.png",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "author": { "@id": "https://edgevex.com/#sherwin-jefthas" },
+        "publisher": { "@id": "https://edgevex.com/#organization" },
+        "mainEntityOfPage": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".quick-answer", "h1", "h2 + p"]
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#howto",
+        "name": "Build an Automated Weekly Cash-Flow Digest Email from Google Sheets",
+        "totalTime": "PT15M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "url": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#step-01",
+            "name": "Create a single Summary tab in your Google Sheets cash-flow tracker",
+            "text": "Add one clean summary row calculating opening_cash_balance, expected_inflows_7d, scheduled_outflows_7d, overdue_receivables_total, projected_closing_balance, and a shortfall_flag (TRUE if projected cash drops below your minimum buffer)."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "url": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#step-02",
+            "name": "Schedule a Make.com trigger for every Monday at 8:00 AM",
+            "text": "Set the scenario schedule to run once per week on Monday morning (only 4 scheduled runs per month, keeping credit usage near zero) so the brief arrives before your first client call."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "url": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#step-03",
+            "name": "Fetch the Summary row and top unpaid invoices from Google Sheets",
+            "text": "Connect Google Sheets: Get a Row for the KPI summary row, then add Google Sheets: Search Rows filtered by status = Unpaid and due_date <= today + 7 days to list specific invoices due this week."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "url": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#step-04",
+            "name": "Aggregate upcoming invoices into one clean text block",
+            "text": "Place a Make.com Text Aggregator module after Search Rows so multiple unpaid invoices roll into a single bulleted list (Client Name - $Amount - Due YYYY-MM-DD) instead of triggering multiple separate emails."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "url": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#step-05",
+            "name": "Format a plain-English digest email with a shortfall warning banner",
+            "text": "Map the summary fields and aggregated invoice list into a Gmail: Send an Email module aimed at your founder inbox, using a conditional subject line that prefixes [CASH ALERT] whenever shortfall_flag is TRUE."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 6,
+            "url": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#step-06",
+            "name": "Run a 15-minute Friday afternoon data check to keep numbers truthful",
+            "text": "Pair the Monday automation with a quick weekly habit (updating your bank balance and marking paid invoices in the sheet every Friday) so Monday's digest reflects real cleared cash without complex bank-feed breaks."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many Make.com credits does a weekly cash-flow digest email use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the scenario runs only once per week on Monday morning across roughly 4 to 5 modules, it consumes around 20 credits per month total. That fits comfortably inside Make.com's free 1,000-credit plan or alongside your other workflows on the $12/month Core plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a paid bank-feed API connector for a weekly cash-flow digest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Most solo operators get cleaner results by keeping one Google Sheet (or EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx uploaded to Google Sheets) updated during a 15-minute Friday check, avoiding brittle third-party bank-feed disconnects and extra monthly connector fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I prevent Make.com from sending five separate emails when five invoices are due?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Always place a Text Aggregator module immediately after Google Sheets: Search Rows, setting the Search Rows module as the source. The aggregator bundles all matching rows into a single text variable so Gmail sends exactly one Monday summary email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this weekly cash-flow digest blueprint included in the $35 EdgeVex Vault?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The $35 v1 Vault (edgevex-ai-automation-vault-v1.zip) ships with 05-weekly-cashflow-digest-email.json, EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx, and 30-Minute-Weekly-Automation-Audit.md so you can import the JSON in minutes and connect your Google account in under 30 minutes."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edgevex.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://edgevex.com/workflows/" },
+          { "@type": "ListItem", "position": 3, "name": "Weekly Cash-Flow Digest from Google Sheets", "item": "https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="brand" aria-label="EdgeVex Workflows Home">
+        <span class="brand__mark" aria-hidden="true">EV</span>
+        <span>EdgeVex</span>
+      </a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+        <a href="/vs/" class="nav-link">Comparisons</a>
+        <a href="/tools/zapier-to-make-calculator/" class="nav-link">Calculator</a>
+        <a href="/guide/" class="nav-link">Free Guide</a>
+      </nav>
+      <div class="nav-right">
+        <a href="/vault/" class="btn btn--primary btn--pill">Get the $35 Vault</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-nav">
+      <a href="/workflows/" class="nav-link" aria-current="page">Workflows</a>
+      <a href="/vs/" class="nav-link">Comparisons</a>
+      <a href="/tools/zapier-to-make-calculator/" class="nav-link">Calculator</a>
+      <a href="/guide/" class="nav-link">Free Guide</a>
+      <a href="/vault/" class="btn btn--primary">Get the $35 Vault</a>
+    </div>
+  </header>
+
+  <main class="band band--tight band--white">
+    <article class="container container--reading article-body">
+      <div class="disclosure-banner">
+        <strong>Editorial &amp; Partner Disclosure:</strong> This guide documents factual operational software workflows only and is not tax, accounting, or legal advice. Some tool links use our partner redirects (<a href="/disclosure.html">full disclosure</a>).
+      </div>
+
+      <span class="pill pill--sienna">Pillar 04: Finance-Ops Guide</span>
+      <h1 style="margin-top:0.85rem;">How to Build an Automated Weekly Cash-Flow Digest Email from Google Sheets</h1>
+      <div class="meta-row">
+        <span>Written by Sherwin Jefthas, Founder of EdgeVex Workflows</span>
+        <span>Last updated: December 31, 2026</span>
+        <span>Setup time: 15 minutes</span>
+        <span>Time saved: 1 hr/wk</span>
+      </div>
+
+      <div class="quick-answer">
+        <div class="quick-answer__label">Quick Answer</div>
+        <p>Solo business owners can build an automated Monday 8:00 AM cash-flow digest email in 15 minutes by connecting a single Google Sheets Summary row and an unpaid-invoices search to a Make.com Text Aggregator and Gmail module. Running four times per month uses roughly 20 Make.com credits and flags cash shortfalls before bills hit.</p>
+      </div>
+
+      <p>
+        Most solo operators and small agency founders do not suffer from a lack of accounting dashboards; they suffer from dashboard fatigue. Logging into Xero, FreshBooks, Stripe, Wise, and two bank portals every Monday morning takes 30 to 45 minutes, so it gets skipped during busy delivery weeks. Delivering one concise email every Monday at 8:00 AM with your opening balance, expected 7-day inflows, scheduled bills, and overdue receivables keeps cash visibility effortless.
+      </p>
+
+      <h2>How does an automated Monday cash-flow digest work from Google Sheets?</h2>
+      <p>
+        An automated Monday cash-flow digest uses four Make.com modules: a Monday 8:00 AM schedule, a Google Sheets Get a Row call for your Summary tab, a Google Sheets Search Rows plus Text Aggregator for invoices due within 7 days, and a Gmail module adding a <code>[CASH ALERT]</code> prefix whenever projected cash dips below your buffer.
+      </p>
+
+      <div class="blueprint-card" style="margin:1.5rem 0 2rem;">
+        <div class="blueprint-card__header">
+          <span class="blueprint-card__title">Architecture: 05-weekly-cashflow-digest-email.json</span>
+          <span class="pill pill--emerald">4 Core Modules | ~20 Credits/Month</span>
+        </div>
+        <div class="blueprint-card__canvas">
+          <svg class="wf-svg" viewBox="0 0 680 150" role="img" aria-label="Workflow diagram from Monday 8am Trigger to Google Sheets Summary and Unpaid Rows to Text Aggregator to Gmail Cash-Flow Brief with Shortfall Alert">
+            <path class="wf-line" d="M 150 75 L 180 75" />
+            <path class="wf-line" d="M 330 75 L 360 75" />
+            <path class="wf-line" d="M 500 75 L 530 75" />
+            <rect class="wf-node" x="10" y="35" width="140" height="80" rx="8" />
+            <text class="wf-label" x="22" y="67">1. Mon 8am</text>
+            <text class="wf-sub" x="22" y="87">4 runs/month</text>
+            <rect class="wf-node wf-node--accent" x="180" y="35" width="150" height="80" rx="8" />
+            <text class="wf-label" x="192" y="67">2. Sheets KPIs</text>
+            <text class="wf-sub" x="192" y="87">Summary + Due 7d</text>
+            <rect class="wf-node" x="360" y="35" width="140" height="80" rx="8" />
+            <text class="wf-label" x="372" y="67">3. Aggregator</text>
+            <text class="wf-sub" x="372" y="87">1 clean list</text>
+            <rect class="wf-node" x="530" y="35" width="140" height="80" rx="8" />
+            <text class="wf-label" x="542" y="67">4. Gmail Brief</text>
+            <text class="wf-sub" x="542" y="87">[CASH ALERT] tag</text>
+          </svg>
+        </div>
+      </div>
+
+      <h2>Why use Google Sheets and Make.com instead of paid cash-flow forecasting SaaS?</h2>
+      <p>
+        Dedicated cash-flow forecasting SaaS platforms typically charge $49 to $150 per month and frequently break when bank-feed OAuth tokens expire. A Google Sheets summary tab paired with Make.com costs $0 on the free tier (or $12/month US, $11/month UK/EU on Make.com Core alongside your other automations), stays 100% under your control, and takes 15 minutes a week to maintain.
+      </p>
+
+      <div class="table-wrap" style="margin:1.25rem 0 2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Weekly Maintenance</th>
+              <th>Monthly Tool Cost</th>
+              <th>Best Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Manual Bank + Accounting Portal Check</td>
+              <td class="tabular">45 min</td>
+              <td class="tabular">$0 (often skipped)</td>
+              <td>Very early freelancers with 1 to 2 clients</td>
+            </tr>
+            <tr>
+              <td>Dedicated Cash-Flow Forecasting SaaS</td>
+              <td class="tabular">20 min (feed re-auth)</td>
+              <td class="tabular">$49 to $150 / mo</td>
+              <td>Multi-entity teams needing 13-week scenario modeling</td>
+            </tr>
+            <tr>
+              <td>Zapier Weekly Digest Workflow</td>
+              <td class="tabular">15 min</td>
+              <td class="tabular">$19.99 to $49 / mo</td>
+              <td>Operators already paying for Zapier Professional</td>
+            </tr>
+            <tr>
+              <td>EdgeVex Google Sheets + Make.com Digest</td>
+              <td class="delta-good">15 min Friday check</td>
+              <td class="tabular">$0 Free or $12/mo US ($11/mo UK/EU)</td>
+              <td>Solo operators wanting one reliable Monday brief</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How do you build the 6-step weekly cash-flow digest workflow in Make.com?</h2>
+      <p>
+        Build the Monday cash-flow digest in <a href="/go/make" rel="sponsored nofollow noopener" target="_blank">Make.com</a> in 15 minutes across six steps: add a Summary KPI tab in Google Sheets, schedule a Monday 8:00 AM trigger, fetch summary totals and invoices due within 7 days, bundle rows with a Text Aggregator, send a shortfall-aware Gmail brief, and maintain accuracy with a 15-minute Friday check.
+      </p>
+
+      <ol class="step-list">
+        <li class="step-item" id="step-01">
+          <div class="step-item__num">STEP 01</div>
+          <h3>Create a single Summary tab in your Google Sheets cash-flow tracker</h3>
+          <p>Add a dedicated <code>Summary</code> tab where Row 2 holds six clean formula fields: <code>opening_cash_balance</code>, <code>expected_inflows_7d</code>, <code>scheduled_outflows_7d</code>, <code>overdue_receivables_total</code>, <code>projected_closing_balance</code> (opening + inflows - outflows), and <code>shortfall_flag</code> (<code>=IF(E2&lt;5000, "TRUE", "FALSE")</code> adjusted to your minimum operating cash buffer).</p>
+        </li>
+        <li class="step-item" id="step-02">
+          <div class="step-item__num">STEP 02</div>
+          <h3>Schedule a Make.com trigger for every Monday at 8:00 AM</h3>
+          <p>Open <a href="/go/make" rel="sponsored nofollow noopener" target="_blank">Make.com</a> and start a new scenario with <code>Google Sheets: Get a Row</code>. Set the schedule to run on specific days of the week: Monday at 08:00 local time. Running only four times per month keeps credit consumption near zero while guaranteeing the brief lands before your first client call.</p>
+        </li>
+        <li class="step-item" id="step-03">
+          <div class="step-item__num">STEP 03</div>
+          <h3>Fetch the Summary row and top unpaid invoices from Google Sheets</h3>
+          <p>Point Module 1 (<code>Get a Row</code>) at Row 2 of your <code>Summary</code> tab so every KPI value is available downstream. Next, add Module 2 (<code>Google Sheets: Search Rows</code>) pointed at your <code>Invoices</code> tab, filtering for rows where <code>status</code> equals <code>Unpaid</code> and <code>due_date</code> is on or before <code>{{addDays(now; 7)}}</code>.</p>
+        </li>
+        <li class="step-item" id="step-04">
+          <div class="step-item__num">STEP 04</div>
+          <h3>Aggregate upcoming invoices into one clean text block</h3>
+          <p>Insert a Make.com <code>Tools: Text Aggregator</code> module immediately after <code>Search Rows</code>, setting <code>Search Rows</code> as the Source Module. Format the text field as <code>- {{client_name}} | ${{amount_due}} | Due {{due_date}}</code> with a newline separator. This guarantees all upcoming invoices collapse into a single readable list instead of firing multiple emails.</p>
+        </li>
+        <li class="step-item" id="step-05">
+          <div class="step-item__num">STEP 05</div>
+          <h3>Format a plain-English digest email with a shortfall warning banner</h3>
+          <p>Connect <code>Gmail: Send an Email</code> addressed to your founder inbox. Use an inline Make.com <code>if()</code> formula in the subject line: <code>{{if(1.shortfall_flag = "TRUE"; "[CASH ALERT] "; "")}}Weekly Cash-Flow Brief ({{formatDate(now; "YYYY-MM-DD")}})</code>. In the body, list Opening Cash, 7-Day Inflows, 7-Day Outflows, Overdue Receivables, Projected Closing Balance, and the aggregated invoice list from Step 4.</p>
+        </li>
+        <li class="step-item" id="step-06">
+          <div class="step-item__num">STEP 06</div>
+          <h3>Run a 15-minute Friday afternoon data check to keep numbers truthful</h3>
+          <p>Every Friday at 3:00 PM, spend 15 minutes entering your cleared bank balance into <code>opening_cash_balance</code>, marking paid client invoices as <code>Paid</code>, and adding any upcoming software or contractor bills. This simple manual habit keeps Monday's automated digest 100% accurate without fragile bank-feed API connectors.</p>
+        </li>
+      </ol>
+
+      <h2>Which cash-flow reporting mistakes make automated weekly digests unreliable?</h2>
+      <p>
+        Four operational mistakes undermine weekly cash-flow digests: forgetting the Make.com Text Aggregator (causing one email per unpaid invoice), counting pending Stripe payouts as cleared bank cash, leaving multi-currency Wise balances unconverted, and skipping the weekly reconciliation habit. Solving those four details keeps your Monday brief accurate enough to make hiring and spending decisions from.
+      </p>
+      <ul>
+        <li><strong>Missing Text Aggregator:</strong> Without a Text Aggregator between <code>Search Rows</code> and Gmail, five unpaid invoices will trigger five nearly identical emails every Monday morning.</li>
+        <li><strong>Pending vs. cleared Stripe payouts:</strong> Record pending Stripe settlements under <code>expected_inflows_7d</code> rather than <code>opening_cash_balance</code> so you never double-count funds that have not cleared your checking account.</li>
+        <li><strong>Multi-currency Wise balances:</strong> If you hold USD, GBP, EUR, CAD, or AUD balances in Wise, convert foreign balances into your home reporting currency on the <code>Summary</code> tab using <code>GOOGLEFINANCE("CURRENCY:GBPUSD")</code> so totals never mix currencies.</li>
+        <li><strong>Zero-row weeks:</strong> Enable "Continue the execution of the route even if the module returns no results" or wrap the aggregated text with <code>{{ifempty(4.text; "No unpaid invoices due in the next 7 days.")}}</code> so your Monday brief still sends on clean weeks.</li>
+      </ul>
+
+      <h2>Related Blueprints &amp; Stack Math</h2>
+      <p>
+        Pair your Monday cash-flow brief with automated collections and check your exact monthly automation costs:
+      </p>
+      <ul>
+        <li><a href="/workflows/overdue-invoice-reminders-google-sheets/">Automate Overdue Invoice Reminders in Google Sheets</a>: Use the exact same invoice ledger to send +3, +10, and +21 day follow-ups that stop automatically when paid.</li>
+        <li><a href="/tools/zapier-to-make-calculator/">Zapier to Make.com Cost &amp; Polling Calculator</a>: Model your monthly Make.com credits and empty polling waste against Zapier Professional tiers.</li>
+        <li><a href="/workflows/automate-receipt-capture-xero-freshbooks/">Automate Receipt Capture into Xero &amp; FreshBooks</a>: Keep your expense side just as clean with Google Drive Vision OCR.</li>
+        <li><a href="/vs/make-vs-n8n/">Make.com vs. n8n for Solo Operators</a>: See when to stay on Make.com Core ($12/mo US, $11/mo UK/EU) versus moving high-volume loops to <a href="/go/n8n" rel="sponsored nofollow noopener" target="_blank">n8n</a>.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How many Make.com credits does a weekly cash-flow digest email use?</summary>
+          <p>Because the scenario runs only once per week on Monday morning across roughly 4 to 5 modules, it consumes around 20 credits per month total. That fits comfortably inside Make.com's free 1,000-credit plan or alongside your other workflows on the $12/month Core plan.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>Do I need a paid bank-feed API connector for a weekly cash-flow digest?</summary>
+          <p>No. Most solo operators get cleaner results by keeping one Google Sheet (or <code>EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx</code> uploaded to Google Sheets) updated during a 15-minute Friday check, avoiding brittle third-party bank-feed disconnects and extra monthly connector fees.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>How do I prevent Make.com from sending five separate emails when five invoices are due?</summary>
+          <p>Always place a <code>Text Aggregator</code> module immediately after <code>Google Sheets: Search Rows</code>, setting the <code>Search Rows</code> module as the source. The aggregator bundles all matching rows into a single text variable so Gmail sends exactly one Monday summary email.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>Is this weekly cash-flow digest blueprint included in the $35 EdgeVex Vault?</summary>
+          <p>Yes. The $35 v1 Vault (<code>edgevex-ai-automation-vault-v1.zip</code>) ships with <code>05-weekly-cashflow-digest-email.json</code>, <code>EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx</code>, and <code>30-Minute-Weekly-Automation-Audit.md</code> so you can import the JSON in minutes and connect your Google account in under 30 minutes.</p>
+        </details>
+      </div>
+
+      <!-- High-Contrast CTA Card -->
+      <div class="card--dark" style="margin-top:2.5rem;">
+        <span class="pill pill--dark">SKIP THE MANUAL WIRING | $35 ONE-TIME</span>
+        <p class="cta-heading" style="margin-top:0.85rem;font-family:var(--font-serif);font-size:1.65rem;line-height:1.2;color:#FFFFFF;">Import 05-weekly-cashflow-digest-email.json in Minutes</p>
+        <p>Grab the $35 EdgeVex v1 Vault (<code>edgevex-ai-automation-vault-v1.zip</code>): 5 Make.com JSON blueprints (invoice triage, receipt OCR, overdue invoice nudges, lead-to-CRM welcome, weekly cash-flow digest), 2 Excel finance trackers, 25 business AI prompts, 3 SOP checklists, and <code>00-START-HERE.md</code>. Import the JSON in minutes and connect your accounts in under 30 minutes.</p>
+        <div class="btn-group">
+          <a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Buy the $35 Vault</a>
+          <a href="/guide/" class="btn btn--ghost-dark">Get the Free 4-Page Guide</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand" style="color:#FFFFFF;">
+            <span class="brand__mark" aria-hidden="true">EV</span>
+            <span>EdgeVex</span>
+          </a>
+          <p style="margin:0.85rem 0 0;font-size:0.86rem;max-width:28ch;color:var(--ink-inverse-secondary);">
+            Automate the boring. Keep the edge. Practical B2B finance-ops and AI workflows.
+          </p>
+        </div>
+        <div>
+          <div class="footer__col-title">Product</div>
+          <ul class="footer__list">
+            <li><a href="/vault/">The $35 Vault</a></li>
+            <li><a href="/guide/">Free 15-Workflow Guide</a></li>
+            <li><a href="/tools/zapier-to-make-calculator/">Zapier-to-Make Calculator</a></li>
+            <li><a href="https://buy.stripe.com/dRm7sM1BG57cac52FOdEs0d" target="_blank" rel="noopener noreferrer">Direct Stripe Checkout</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Workflows</div>
+          <ul class="footer__list">
+            <li><a href="/workflows/">All Workflows</a></li>
+            <li><a href="/workflows/auto-triage-client-invoices/">Invoice Auto-Triage</a></li>
+            <li><a href="/workflows/automate-receipt-capture-xero-freshbooks/">Receipt OCR to Xero</a></li>
+            <li><a href="/workflows/overdue-invoice-reminders-google-sheets/">Overdue Invoice Reminders</a></li>
+            <li><a href="/workflows/weekly-cash-flow-digest-google-sheets/">Weekly Cash-Flow Digest</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Comparisons</div>
+          <ul class="footer__list">
+            <li><a href="/vs/">All Comparisons</a></li>
+            <li><a href="/vs/make-vs-zapier/">Make.com vs. Zapier</a></li>
+            <li><a href="/vs/make-vs-n8n/">Make.com vs. n8n</a></li>
+            <li><a href="/vs/xero-vs-freshbooks/">Xero vs. FreshBooks</a></li>
+            <li><a href="/vs/beehiiv-vs-kit/">beehiiv vs. Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Legal &amp; Contact</div>
+          <ul class="footer__list">
+            <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:hello@edgevex.com">hello@edgevex.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div>Copyright 2026 EdgeVex Workflows. Founded by Sherwin Jefthas. All rights reserved.</div>
+        <div>EdgeVex.com is an independent B2B finance-ops and AI workflow automation publisher and is not affiliated with any sports-betting, gambling, investment, tax, or financial-advisory service.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

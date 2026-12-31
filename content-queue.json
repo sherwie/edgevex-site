@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "status": "pending",
+    "slug": "/workflows/stripe-fee-split-google-sheets/",
+    "keyword": "how to automatically split stripe fees in google sheets",
+    "category": "finance-ops",
+    "intent": "Solo sellers reconciling gross vs net Stripe payouts in Sheets without manual CSV exports",
+    "tools": ["Stripe", "Make.com", "Google Sheets"]
+  },
+  {
+    "id": 2,
+    "status": "pending",
+    "slug": "/workflows/replace-zapier-polling-with-make-webhooks/",
+    "keyword": "replace zapier polling triggers with make.com webhooks",
+    "category": "finance-ops",
+    "intent": "Operators cutting $50 to $150/month off automation bills by eliminating idle 15-minute polling checks",
+    "tools": ["Make.com", "Zapier", "Webhooks"]
+  },
+  {
+    "id": 3,
+    "status": "pending",
+    "slug": "/workflows/automate-client-onboarding-google-drive-folders/",
+    "keyword": "automate client onboarding google drive folders after stripe payment",
+    "category": "core-ai",
+    "intent": "Agencies and freelancers creating standardized client folders and welcome emails automatically on deposit",
+    "tools": ["Stripe", "Make.com", "Google Drive", "Gmail"]
+  },
+  {
+    "id": 4,
+    "status": "pending",
+    "slug": "/workflows/track-saas-subscription-creep-google-sheets/",
+    "keyword": "track monthly saas subscription creep google sheets automation",
+    "category": "finance-ops",
+    "intent": "Small business owners flagging silent SaaS price hikes and unused subscriptions automatically",
+    "tools": ["Google Sheets", "Make.com", "Gmail"]
+  },
+  {
+    "id": 5,
+    "status": "pending",
+    "slug": "/workflows/reconcile-wise-business-multi-currency-fees-xero/",
+    "keyword": "how to reconcile wise business multi currency fees in xero",
+    "category": "finance-ops",
+    "intent": "International freelancers logging USD/GBP/EUR Wise Business invoices without FX errors",
+    "tools": ["Wise Business", "Xero", "Make.com", "Google Sheets"]
+  },
+  {
+    "id": 6,
+    "status": "pending",
+    "slug": "/workflows/replace-dext-hubdoc-with-make-vision-ocr/",
+    "keyword": "replace dext or hubdoc with make.com vision ocr",
+    "category": "finance-ops",
+    "intent": "Solo operators saving $25 to $60/month by running receipt OCR via Drive and OpenAI Vision",
+    "tools": ["Google Drive", "Make.com", "OpenAI Vision", "Google Sheets"]
+  },
+  {
+    "id": 7,
+    "status": "pending",
+    "slug": "/workflows/automate-retainer-renewal-alerts-google-calendar/",
+    "keyword": "automate client retainer renewal reminders google calendar",
+    "category": "finance-ops",
+    "intent": "Consultants preventing lapsed monthly retainers with 14-day pre-expiry internal alerts",
+    "tools": ["Google Sheets", "Make.com", "Google Calendar", "Gmail"]
+  },
+  {
+    "id": 8,
+    "status": "pending",
+    "slug": "/workflows/gmail-ai-draft-replies-for-client-intake/",
+    "keyword": "automatically draft gmail replies for client inquiries make.com",
+    "category": "core-ai",
+    "intent": "Solo founders classifying inbound leads and staging clean Gmail draft replies without auto-sending mistakes",
+    "tools": ["Gmail", "Make.com", "OpenAI"]
+  },
+  {
+    "id": 9,
+    "status": "pending",
+    "slug": "/workflows/turn-meeting-transcripts-into-client-action-items/",
+    "keyword": "automate client call transcript to action items google docs",
+    "category": "core-ai",
+    "intent": "Consultants converting recorded call transcripts into 5-bullet recaps and follow-up drafts",
+    "tools": ["Google Drive", "Make.com", "Google Docs", "Gmail"]
+  },
+  {
+    "id": 10,
+    "status": "pending",
+    "slug": "/workflows/automate-proposal-acceptance-to-deposit-invoice/",
+    "keyword": "automate proposal acceptance to 50 percent deposit invoice",
+    "category": "finance-ops",
+    "intent": "Service businesses generating deposit invoices and kickoff links the second a proposal is approved",
+    "tools": ["Systeme.io", "Make.com", "Gmail", "Google Sheets"]
+  },
+  {
+    "id": 11,
+    "status": "pending",
+    "slug": "/workflows/prevent-duplicate-vendor-bills-make-google-sheets/",
+    "keyword": "prevent duplicate vendor bills in make.com and google sheets",
+    "category": "finance-ops",
+    "intent": "Bookkeepers and operators building composite vendor+invoice_number deduplication keys",
+    "tools": ["Make.com", "Google Sheets", "Gmail"]
+  },
+  {
+    "id": 12,
+    "status": "pending",
+    "slug": "/workflows/auto-rename-tax-receipts-google-drive-make/",
+    "keyword": "automatically rename tax receipts yyyy-mm-dd in google drive",
+    "category": "finance-ops",
+    "intent": "Freelancers creating audit-ready monthly Drive folders with standardized receipt filenames",
+    "tools": ["Google Drive", "Make.com", "OpenAI Vision"]
+  },
+  {
+    "id": 13,
+    "status": "pending",
+    "slug": "/workflows/automate-client-testimonial-collection-after-project/",
+    "keyword": "automate client testimonial request after final invoice paid",
+    "category": "core-ai",
+    "intent": "Solo service owners triggering calm review requests 3 days after final payment clears",
+    "tools": ["Stripe", "Make.com", "Gmail", "Google Sheets"]
+  },
+  {
+    "id": 14,
+    "status": "pending",
+    "slug": "/workflows/sync-stripe-failed-payments-to-dunning-email/",
+    "keyword": "automate stripe failed payment follow up email without expensive dunning app",
+    "category": "finance-ops",
+    "intent": "Small SaaS and retainer owners recovering failed card charges via Make.com webhooks",
+    "tools": ["Stripe", "Make.com", "Gmail"]
+  },
+  {
+    "id": 15,
+    "status": "pending",
+    "slug": "/workflows/daily-morning-inbox-briefing-gmail-make/",
+    "keyword": "build a daily 8am gmail priority digest with make.com",
+    "category": "core-ai",
+    "intent": "Busy managers summarizing unread client and billing emails into one 5-line morning brief",
+    "tools": ["Gmail", "Make.com", "OpenAI"]
+  },
+  {
+    "id": 16,
+    "status": "pending",
+    "slug": "/workflows/convert-newsletter-issues-to-audio-elevenlabs/",
+    "keyword": "automatically convert beehiiv newsletter to audio with elevenlabs",
+    "category": "core-ai",
+    "intent": "Solo publishers turning weekly written guides into audio versions and social drafts",
+    "tools": ["beehiiv", "Make.com", "ElevenLabs", "Google Sheets"]
+  },
+  {
+    "id": 17,
+    "status": "pending",
+    "slug": "/workflows/auto-log-paypal-fees-to-google-sheets/",
+    "keyword": "automatically log paypal gross amount and fees to google sheets",
+    "category": "finance-ops",
+    "intent": "Freelancers tracking PayPal merchant fees cleanly alongside Stripe in one ledger",
+    "tools": ["PayPal", "Make.com", "Google Sheets"]
+  },
+  {
+    "id": 18,
+    "status": "pending",
+    "slug": "/workflows/automate-quarterly-estimated-tax-set-aside-tracker/",
+    "keyword": "automate quarterly tax reserve tracker in google sheets from stripe",
+    "category": "finance-ops",
+    "intent": "US/UK/CA/AU solo operators calculating an operational reserve percentage on every paid invoice",
+    "tools": ["Stripe", "Make.com", "Google Sheets"]
+  },
+  {
+    "id": 19,
+    "status": "pending",
+    "slug": "/workflows/n8n-vs-make-error-handling-accounting-workflows/",
+    "keyword": "make.com incomplete executions vs n8n error trigger for invoicing",
+    "category": "finance-ops",
+    "intent": "Operators deciding how to prevent dropped bills when accounting APIs rate-limit or expire",
+    "tools": ["Make.com", "n8n", "Gmail"]
+  },
+  {
+    "id": 20,
+    "status": "pending",
+    "slug": "/workflows/automate-lead-magnet-delivery-beehiiv-systeme/",
+    "keyword": "automate pdf lead magnet delivery with beehiiv and systeme.io",
+    "category": "core-ai",
+    "intent": "Digital product creators wiring instant PDF delivery and buyer tagging with zero manual sends",
+    "tools": ["beehiiv", "Systeme.io", "Make.com"]
+  },
+  {
+    "id": 21,
+    "status": "pending",
+    "slug": "/workflows/auto-tag-stripe-buyers-in-beehiiv-make/",
+    "keyword": "automatically tag stripe payment link buyers in beehiiv with make.com",
+    "category": "core-ai",
+    "intent": "Creators excluding paid customers from sales emails via a 2-node Stripe webhook",
+    "tools": ["Stripe", "Make.com", "beehiiv"]
+  },
+  {
+    "id": 22,
+    "status": "pending",
+    "slug": "/workflows/extract-line-items-from-pdf-invoices-strict-json/",
+    "keyword": "extract pdf invoice line items to strict json without hallucinations",
+    "category": "finance-ops",
+    "intent": "Technical operators enforcing math validation and human-review flags on AI invoice parsers",
+    "tools": ["Make.com", "n8n", "OpenAI", "Google Sheets"]
+  },
+  {
+    "id": 23,
+    "status": "pending",
+    "slug": "/workflows/automate-contractor-w9-and-invoice-collection/",
+    "keyword": "automate contractor invoice intake and approval alert make.com",
+    "category": "finance-ops",
+    "intent": "Small agencies collecting monthly subcontractor PDFs and flagging bills over $1,000 for review",
+    "tools": ["Gmail", "Google Drive", "Make.com", "Google Sheets"]
+  },
+  {
+    "id": 24,
+    "status": "pending",
+    "slug": "/workflows/solo-operator-month-end-close-automation-checklist/",
+    "keyword": "solo business month end bookkeeping close automation checklist",
+    "category": "finance-ops",
+    "intent": "Freelancers cutting month-end close from 6 hours to 45 minutes with automated pre-close checks",
+    "tools": ["Google Sheets", "Make.com", "Xero", "FreshBooks"]
+  },
+  {
+    "id": 25,
+    "status": "pending",
+    "slug": "/workflows/turn-loom-notes-into-standard-operating-procedures/",
+    "keyword": "automate standard operating procedure docs from voice notes make.com",
+    "category": "core-ai",
+    "intent": "Founders turning quick spoken walkthroughs into clean Markdown SOPs before hiring a VA",
+    "tools": ["Google Drive", "Make.com", "OpenAI", "Google Docs"]
+  },
+  {
+    "id": 26,
+    "status": "pending",
+    "slug": "/workflows/automate-proposal-followup-cadence-gmail-sheets/",
+    "keyword": "automate polite proposal follow up emails from google sheets",
+    "category": "core-ai",
+    "intent": "Consultants sending +3 and +7 day follow-ups that stop automatically once a client replies",
+    "tools": ["Google Sheets", "Make.com", "Gmail"]
+  },
+  {
+    "id": 27,
+    "status": "pending",
+    "slug": "/workflows/self-host-n8n-vs-make-core-annual-cost-breakdown/",
+    "keyword": "self hosted n8n vps vs make.com core real annual cost",
+    "category": "finance-ops",
+    "intent": "Operators comparing $6/mo VPS + OAuth maintenance time against $12/mo Make.com Core",
+    "tools": ["n8n", "Make.com"]
+  },
+  {
+    "id": 28,
+    "status": "pending",
+    "slug": "/workflows/automate-client-project-status-friday-digest/",
+    "keyword": "automate weekly client project update email from google sheets",
+    "category": "core-ai",
+    "intent": "Agencies and freelancers sending crisp Friday progress summaries without writing 10 emails",
+    "tools": ["Google Sheets", "Make.com", "Gmail"]
+  },
+  {
+    "id": 29,
+    "status": "pending",
+    "slug": "/workflows/track-unbilled-scope-creep-hours-google-sheets/",
+    "keyword": "automate client retainer hour cap alert in google sheets",
+    "category": "finance-ops",
+    "intent": "Consultants getting an automatic alert when a client hits 80% of monthly retainer hours",
+    "tools": ["Google Sheets", "Make.com", "Gmail"]
+  },
+  {
+    "id": 30,
+    "status": "pending",
+    "slug": "/workflows/build-free-crm-in-google-sheets-with-make-webhooks/",
+    "keyword": "build a zero cost solo crm in google sheets with make.com",
+    "category": "core-ai",
+    "intent": "Solo operators avoiding $50/month CRM bloat by wiring web forms to Google Sheets + Gmail",
+    "tools": ["Google Sheets", "Make.com", "Gmail", "Systeme.io"]
+  }
+]

@@ -1,7 +1,8 @@
 [
   {
     "id": 1,
-    "status": "pending",
+    "status": "published",
+    "published_on": "2026-12-31",
     "slug": "/workflows/stripe-fee-split-google-sheets/",
     "keyword": "how to automatically split stripe fees in google sheets",
     "category": "finance-ops",

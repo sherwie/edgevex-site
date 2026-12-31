@@ -8,3 +8,7 @@
 /go/elevenlabs/ https://try.elevenlabs.io/2m2kqgzgmcro 302
 /go/n8n         https://n8n.partnerlinks.io/edgevex 302
 /go/n8n/        https://n8n.partnerlinks.io/edgevex 302
+/vs/xero-vs-freshbooks                              /vs/ 301
+/vs/xero-vs-freshbooks/                             /vs/ 301
+/workflows/automate-receipt-capture-xero-freshbooks  /workflows/ 301
+/workflows/automate-receipt-capture-xero-freshbooks/ /workflows/ 301

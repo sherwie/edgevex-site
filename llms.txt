@@ -26,14 +26,12 @@ EdgeVex.com is an independent operational software workflow publisher focused st
 ## Workflow Guides
 - [Auto-Split Stripe Fees in Google Sheets](https://edgevex.com/workflows/stripe-fee-split-google-sheets/): 10-minute Make.com webhook pulling Stripe's Balance Transaction object to log exact gross sales, merchant fees, and net payouts into Google Sheets.
 - [Auto-Triage Client and Vendor Invoices](https://edgevex.com/workflows/auto-triage-client-invoices/): Step-by-step Make.com and n8n blueprint that extracts Gmail PDF invoices into strict JSON, checks Google Sheets for duplicates, and creates Xero or FreshBooks draft bills in 12 minutes.
-- [Automate Receipt Capture into Xero and FreshBooks](https://edgevex.com/workflows/automate-receipt-capture-xero-freshbooks/): Step-by-step Google Drive and Vision OCR pipeline that renames, categorizes, and attaches phone-scanned or emailed receipts into Xero and FreshBooks.
 - [Automate Overdue Invoice Reminders in Google Sheets](https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/): 6-step Make.com and Google Sheets workflow that drafts or sends +3, +10, and +21 day overdue invoice reminders and stops automatically when marked Paid.
 - [Automated Weekly Cash-Flow Digest Email from Google Sheets](https://edgevex.com/workflows/weekly-cash-flow-digest-google-sheets/): 6-step Make.com workflow that sends a Monday 8:00 AM cash-flow brief with opening balance, 7-day inflows, bills, overdue totals, and shortfall alerts for roughly 20 credits/month.
 
 ## Tool Comparisons
 - [Make.com vs. Zapier (2026)](https://edgevex.com/vs/make-vs-zapier/): Real pricing and operations comparison of Make.com Core ($12/mo US, $11/mo UK/EU for 10,000 credits) against Zapier Professional ($19.99/mo for 750 tasks, $89/mo at 5,000 tasks).
 - [Make.com vs. n8n for Solo Operators](https://edgevex.com/vs/make-vs-n8n/): Factual comparison of Make.com Core ($12/mo US, $11/mo UK/EU for 10,000 credits) against n8n per-execution cloud ($20/mo) and self-hosted VPS ($6/mo) workflows.
-- [Xero vs. FreshBooks for Service Businesses](https://edgevex.com/vs/xero-vs-freshbooks/): Operational comparison of Xero double-entry reconciliation, Wise Business multi-currency feeds, and API depth against FreshBooks client invoicing and time tracking.
 - [beehiiv vs. Kit for Publishing and Digital Products](https://edgevex.com/vs/beehiiv-vs-kit/): Practical breakdown of beehiiv editorial newsletter growth tools against Kit tag-based automations for digital product sellers.
 
 ## Policies

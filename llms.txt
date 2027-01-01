@@ -5,7 +5,7 @@
 - Website: https://edgevex.com/
 - Founder: Sherwin Jefthas (https://www.linkedin.com/in/sherwinjefthas)
 - Contact: hello@edgevex.com
-- Updated: 2026-12-31
+- Updated: 2027-01-01
 
 ## Brand & Non-Advisory Independence Note
 EdgeVex.com is an independent operational software workflow publisher focused strictly on B2B finance-ops and administrative automation. EdgeVex Workflows is not affiliated with any sports-betting, gambling, personal investing, tax, legal, or financial-advisory service.
@@ -24,6 +24,7 @@ EdgeVex.com is an independent operational software workflow publisher focused st
 - [The $35 AI Automation Vault](https://edgevex.com/vault/): One-time $35 download (edgevex-ai-automation-vault-v1.zip, 12 files total): 5 importable Make.com JSON blueprints (01-auto-triage-client-invoices.json, 02-receipt-ocr-to-expense-sheet.json, 03-overdue-invoice-reminder-engine.json, 04-lead-capture-to-crm-welcome.json, 05-weekly-cashflow-digest-email.json), 2 Excel finance trackers (EdgeVex-Cash-Flow-and-Invoice-Tracker.xlsx, EdgeVex-Monthly-SaaS-and-Expense-Audit.xlsx), 25 business AI prompts (25-Business-Admin-and-Finance-Prompts.md), 3 operational SOP checklists, and 00-START-HERE.md.
 
 ## Workflow Guides
+- [Replace Zapier Polling Triggers with Make.com Webhooks](https://edgevex.com/workflows/replace-zapier-polling-with-make-webhooks/): 6-step migration guide replacing 15-minute Zapier polling triggers with instant Make.com webhooks to save $50 to $150/month and eliminate up to 43,200 idle polling credits.
 - [Auto-Split Stripe Fees in Google Sheets](https://edgevex.com/workflows/stripe-fee-split-google-sheets/): 10-minute Make.com webhook pulling Stripe's Balance Transaction object to log exact gross sales, merchant fees, and net payouts into Google Sheets.
 - [Auto-Triage Client and Vendor Invoices](https://edgevex.com/workflows/auto-triage-client-invoices/): Step-by-step Make.com and n8n blueprint that extracts Gmail PDF invoices into strict JSON, checks Google Sheets for duplicates, and creates Xero or FreshBooks draft bills in 12 minutes.
 - [Automate Overdue Invoice Reminders in Google Sheets](https://edgevex.com/workflows/overdue-invoice-reminders-google-sheets/): 6-step Make.com and Google Sheets workflow that drafts or sends +3, +10, and +21 day overdue invoice reminders and stops automatically when marked Paid.

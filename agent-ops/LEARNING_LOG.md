@@ -12,3 +12,14 @@ Each daily run reads the latest entries below BEFORE writing, applies all active
 - **Upgrades Locked for Next Run:**
   1. Always link the new article back to `/tools/zapier-to-make-calculator/` AND at least 2 sibling `/workflows/` guides to strengthen topical cluster authority.
   2. Include at least one concrete dollar-savings number in the first sentence of the Facebook Page post so solo owners stop scrolling immediately.
+
+## 2027-01-01 (Run 02: Replace Zapier Polling Triggers with Make.com Webhooks)
+- **Published URL:** `https://edgevex.com/workflows/replace-zapier-polling-with-make-webhooks/`
+- **Social Pack:** `social-packs/2027-01-01-replace-zapier-polling-with-make-webhooks.md`
+- **Scores:** Keyword Specificity 9/10 | Hook Strength 9/10 | AEO Answer Clarity 9/10 | Conversion Alignment 10/10
+- **What Worked:**
+  1. Applied both prior upgrades: linked `/tools/zapier-to-make-calculator/`, `/vs/make-vs-zapier/`, and three sibling `/workflows/` guides (`/workflows/stripe-fee-split-google-sheets/`, `/workflows/auto-triage-client-invoices/`, `/workflows/weekly-cash-flow-digest-google-sheets/`), and placed a concrete `$50 to $150/month ($600 to $1,800/year)` savings figure in sentence 1 of the Facebook Page post.
+  2. Contrasted Zapier's tier-gated polling delay (5 to 15 minutes at $49 to $89/month) with Make.com's hidden 1-minute polling credit trap (43,200 wasted credits/month) versus instant webhooks (0 idle credits), giving operators a complete migration safety checklist (48-hour parallel shadow test + `event_id` dedupe).
+- **Upgrades Locked for Next Run:**
+  1. Include at least one copy-pasteable template or payload snippet (`<pre><code>` folder tree, schema, or prompt block) inside the 6-step build section so operators and AI answer engines can extract exact structures verbatim.
+  2. Add explicit `[On-screen: ...]` visual callouts inside the 35-second Reel script for the opening hook and mid-video demo so the script works cleanly for muted mobile viewers.

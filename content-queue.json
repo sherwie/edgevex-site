@@ -11,7 +11,8 @@
   },
   {
     "id": 2,
-    "status": "pending",
+    "status": "published",
+    "published_on": "2027-01-01",
     "slug": "/workflows/replace-zapier-polling-with-make-webhooks/",
     "keyword": "replace zapier polling triggers with make.com webhooks",
     "category": "finance-ops",

@@ -21,7 +21,8 @@
   },
   {
     "id": 3,
-    "status": "pending",
+    "status": "published",
+    "published_on": "2027-01-02",
     "slug": "/workflows/automate-client-onboarding-google-drive-folders/",
     "keyword": "automate client onboarding google drive folders after stripe payment",
     "category": "core-ai",

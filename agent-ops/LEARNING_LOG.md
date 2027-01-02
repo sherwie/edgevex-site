@@ -23,3 +23,14 @@ Each daily run reads the latest entries below BEFORE writing, applies all active
 - **Upgrades Locked for Next Run:**
   1. Include at least one copy-pasteable template or payload snippet (`<pre><code>` folder tree, schema, or prompt block) inside the 6-step build section so operators and AI answer engines can extract exact structures verbatim.
   2. Add explicit `[On-screen: ...]` visual callouts inside the 35-second Reel script for the opening hook and mid-video demo so the script works cleanly for muted mobile viewers.
+
+## 2027-01-02 (Run 03: Automate Client Onboarding Google Drive Folders After Stripe Payment)
+- **Published URL:** `https://edgevex.com/workflows/automate-client-onboarding-google-drive-folders/`
+- **Social Pack:** `social-packs/2027-01-02-automate-client-onboarding-google-drive-folders.md`
+- **Scores:** Keyword Specificity 9/10 | Hook Strength 9/10 | AEO Clarity 9/10 | Conversion Alignment 10/10
+- **What Worked:**
+  1. Applied both prior upgrades: embedded a copy-pasteable 4-subfolder Google Drive naming tree with Make.com `ifempty()` and `replace()` fallback formulas inside Step 03, and added `[On-screen: ...]` muted-viewer callouts to every beat of the 35-second Reel script.
+  2. Linked back to `/tools/zapier-to-make-calculator/`, `/guide/`, `/vault/`, and three sibling `/workflows/` guides (`/workflows/replace-zapier-polling-with-make-webhooks/`, `/workflows/stripe-fee-split-google-sheets/`, `/workflows/auto-triage-client-invoices/`), while anchoring the Facebook Page hook on `$348 to $588/year` saved versus dedicated client portal subscriptions.
+- **Upgrades Locked for Next Run:**
+  1. Include a short `Edge Cases & Guardrails` bullet list right after the 6-step build section (covering malformed amounts, multi-currency conversions, or missing fields) so finance-ops workflows stay resilient in production.
+  2. Include a concrete time-or-dollar audit anchor in the DM reply script's closing question so commenters reply with their specific bottleneck and convert faster to `/guide/` and `/vault/`.
